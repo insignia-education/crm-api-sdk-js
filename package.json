@@ -33,11 +33,12 @@
   "homepage": "https://github.com/insignia-education/crm-api-sdk-js#readme",
   "dependencies": {},
   "devDependencies": {
+    "@babel/core": "^8.0.0",
     "@babel/preset-env": "^8.0.5",
     "babel-jest": "^30.3.0",
     "@eslint/js": "^10.0.1",
-    "eslint": "^9.0.0",
-    "globals": "^15.0.0",
+    "eslint": "^10.14.0",
+    "globals": "^17.14.0",
     "jest": "^30.3.0",
     "jest-html-reporter": "^4.3.0"
   }
