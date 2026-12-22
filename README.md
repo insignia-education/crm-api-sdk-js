@@ -153,6 +153,12 @@ await api.myConnectors.list(organizationId);
 
 // The signed-in customer's own area
 await api.portal.extraFields();
+
+// A person's profile and records
+await api.profile.workExperiences();
+await api.portal.addresses();
+await api.medicalRecords.list(organizationId, customerId);
+// Also: profileAccess, skills, customerDocuments, customerAddresses, medicalDocuments, medicalAccess
 ```
 
 New methods land here in the same task their matching `crm-api` route goes live (see `AGENTS.md`).

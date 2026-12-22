@@ -44,6 +44,14 @@ import Places from './Places.js';
 import Conversions from './Conversions.js';
 import Events from './Events.js';
 import MyConnectors from './MyConnectors.js';
+import Profile from './Profile.js';
+import ProfileAccess from './ProfileAccess.js';
+import Skills from './Skills.js';
+import CustomerDocuments from './CustomerDocuments.js';
+import CustomerAddresses from './CustomerAddresses.js';
+import MedicalRecords from './MedicalRecords.js';
+import MedicalDocuments from './MedicalDocuments.js';
+import MedicalAccess from './MedicalAccess.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -102,5 +110,13 @@ export default class CrmApiV1 extends CrmApi {
         this.conversions = new Conversions(this);
         this.events = new Events(this);
         this.myConnectors = new MyConnectors(this);
+        this.profile = new Profile(this);
+        this.profileAccess = new ProfileAccess(this);
+        this.skills = new Skills(this);
+        this.customerDocuments = new CustomerDocuments(this);
+        this.customerAddresses = new CustomerAddresses(this);
+        this.medicalRecords = new MedicalRecords(this);
+        this.medicalDocuments = new MedicalDocuments(this);
+        this.medicalAccess = new MedicalAccess(this);
     }
 }
