@@ -96,6 +96,9 @@ import MyTickets from './MyTickets.js';
 import PublicHelp from './PublicHelp.js';
 import PublicContact from './PublicContact.js';
 import PublicTickets from './PublicTickets.js';
+import Bookings from './Bookings.js';
+import MyBookings from './MyBookings.js';
+import PublicBooking from './PublicBooking.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -206,5 +209,8 @@ export default class CrmApiV1 extends CrmApi {
         this.publicHelp = new PublicHelp(this);
         this.publicContact = new PublicContact(this);
         this.publicTickets = new PublicTickets(this);
+        this.bookings = new Bookings(this);
+        this.myBookings = new MyBookings(this);
+        this.publicBooking = new PublicBooking(this);
     }
 }
