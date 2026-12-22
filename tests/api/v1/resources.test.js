@@ -418,6 +418,106 @@ test.each([
     ['portal.redeemAddressShareToken', [data], 'POST', '/portal/address-access-share-tokens/redeem', data],
     ['portal.redeemMedicalShareToken', [data], 'POST', '/portal/share-tokens/redeem', data],
     ['portal.deleteAsset', ['telegram', 2], 'DELETE', '/portal/assets/telegram/2'],
+    ['marketplace.listings', [{ q: 'a' }], 'GET', '/marketplace/listings?q=a'],
+    ['marketplace.listing', [2], 'GET', '/marketplace/listings/2'],
+    ['marketplace.paymentMethods', [1], 'GET', '/marketplace/organizations/1/payment-methods'],
+    ['marketplace.shippingRates', [1], 'GET', '/marketplace/organizations/1/shipping-rates'],
+    ['marketplace.cart', [], 'GET', '/marketplace/cart'],
+    ['marketplace.addToCart', [data], 'POST', '/marketplace/cart', data],
+    ['marketplace.updateCartItem', [2, data], 'PATCH', '/marketplace/cart/2', data],
+    ['marketplace.removeCartItem', [2], 'DELETE', '/marketplace/cart/2'],
+    ['marketplace.removeCartItem', [2, 3], 'DELETE', '/marketplace/cart/2?variant_id=3'],
+    ['marketplace.checkout', [data], 'POST', '/marketplace/checkout', data],
+    ['marketplace.orders', [], 'GET', '/me/marketplace-orders'],
+    ['marketplace.order', [2], 'GET', '/me/marketplace-orders/2'],
+    ['marketplace.createPaypalOrder', [2], 'POST', '/me/marketplace-orders/2/paypal/create'],
+    ['marketplace.capturePaypalOrder', [2], 'POST', '/me/marketplace-orders/2/paypal/capture'],
+    ['organizationMarketplace.listings', [1], 'GET', '/organizations/1/marketplace/listings'],
+    ['organizationMarketplace.listing', [1, 2], 'GET', '/organizations/1/marketplace/listings/2'],
+    ['organizationMarketplace.createListing', [1, data], 'PUT', '/organizations/1/marketplace/listings', data],
+    ['organizationMarketplace.editListing', [1, 2, data], 'PATCH', '/organizations/1/marketplace/listings/2', data],
+    ['organizationMarketplace.publishListing', [1, 2], 'POST', '/organizations/1/marketplace/listings/2/publish'],
+    ['organizationMarketplace.pauseListing', [1, 2], 'POST', '/organizations/1/marketplace/listings/2/pause'],
+    ['organizationMarketplace.archiveListing', [1, 2], 'POST', '/organizations/1/marketplace/listings/2/archive'],
+    ['organizationMarketplace.deleteListing', [1, 2], 'DELETE', '/organizations/1/marketplace/listings/2'],
+    ['organizationMarketplace.paymentMethods', [1], 'GET', '/organizations/1/marketplace/payment-methods'],
+    ['organizationMarketplace.createPaymentMethod', [1, data], 'PUT', '/organizations/1/marketplace/payment-methods', data],
+    ['organizationMarketplace.editPaymentMethod', [1, 2, data], 'PATCH', '/organizations/1/marketplace/payment-methods/2', data],
+    ['organizationMarketplace.togglePaymentMethod', [1, 2], 'POST', '/organizations/1/marketplace/payment-methods/2/toggle'],
+    ['organizationMarketplace.deletePaymentMethod', [1, 2], 'DELETE', '/organizations/1/marketplace/payment-methods/2'],
+    ['organizationMarketplace.shippingRates', [1], 'GET', '/organizations/1/marketplace/shipping-rates'],
+    ['organizationMarketplace.saveShippingRate', [1, data], 'PUT', '/organizations/1/marketplace/shipping-rates', data],
+    ['organizationMarketplace.deleteShippingRate', [1, 2], 'DELETE', '/organizations/1/marketplace/shipping-rates/2'],
+    ['organizationMarketplace.orders', [1], 'GET', '/organizations/1/marketplace/orders'],
+    ['organizationMarketplace.verifyOrder', [1, 2], 'POST', '/organizations/1/marketplace/orders/2/verify'],
+    ['organizationMarketplace.rejectOrder', [1, 2, data], 'POST', '/organizations/1/marketplace/orders/2/reject', data],
+    ['organizationMarketplace.fulfillOrder', [1, 2], 'POST', '/organizations/1/marketplace/orders/2/fulfill'],
+    ['employeePaymentMethods.list', [1], 'GET', '/organizations/1/employee-payment-methods'],
+    ['employeePaymentMethods.create', [1, data], 'PUT', '/organizations/1/employee-payment-methods', data],
+    ['employeePaymentMethods.edit', [1, 2, data], 'PATCH', '/organizations/1/employee-payment-methods/2', data],
+    ['employeePaymentMethods.delete', [1, 2], 'DELETE', '/organizations/1/employee-payment-methods/2'],
+    ['billing.createPaypalOrder', [1, data], 'PUT', '/organizations/1/paypal/orders', data],
+    ['billing.approvePaypalOrder', [1, data], 'POST', '/organizations/1/paypal/orders/approve', data],
+    ['billing.approvePaypalSubscription', [1, data], 'PUT', '/organizations/1/paypal/subscriptions/approve', data],
+    ['billing.updatePaypalSubscription', [1, data], 'PATCH', '/organizations/1/paypal/subscriptions', data],
+    ['billing.cancelPaypalSubscription', [1, data], 'DELETE', '/organizations/1/paypal/subscriptions', data],
+    ['billing.createStripeCheckout', [1, data], 'PUT', '/organizations/1/stripe/checkout', data],
+    ['billing.approveStripeCheckout', [1, data], 'POST', '/organizations/1/stripe/checkout/approve', data],
+    ['billing.createStripeSubscription', [1, data], 'PUT', '/organizations/1/stripe/subscriptions', data],
+    ['billing.approveStripeSubscription', [1, data], 'POST', '/organizations/1/stripe/subscriptions/approve', data],
+    ['billing.updateStripeSubscription', [1, data], 'PATCH', '/organizations/1/stripe/subscriptions', data],
+    ['billing.cancelStripeSubscription', [1, data], 'DELETE', '/organizations/1/stripe/subscriptions', data],
+    ['pricing.get', [], 'GET', '/pricing'],
+    ['pricing.provider', [], 'GET', '/pricing/provider'],
+    ['pricing.checkCoupon', [{ cod: 'a' }], 'GET', '/coupons/check?cod=a'],
+    ['pricing.currencyValues', [], 'GET', '/currencies/values'],
+    ['deliveries.list', [1, { status: 'a' }], 'GET', '/organizations/1/deliveries?status=a'],
+    ['deliveries.create', [1, data], 'POST', '/organizations/1/deliveries', data],
+    ['deliveries.cancel', [1, 2], 'POST', '/organizations/1/deliveries/2/cancel'],
+    ['deliveries.mine', [], 'GET', '/me/deliveries'],
+    ['deliveries.rate', [2, data], 'POST', '/me/deliveries/2/rating', data],
+    ['driver.get', [], 'GET', '/me/driver'],
+    ['driver.start', [], 'POST', '/me/driver'],
+    ['driver.addVehicle', [data], 'POST', '/me/driver/vehicles', data],
+    ['driver.editVehicle', [2, data], 'PATCH', '/me/driver/vehicles/2', data],
+    ['driver.makeCurrentVehicle', [2], 'POST', '/me/driver/vehicles/2/current'],
+    ['driver.setZone', [2, data], 'PUT', '/me/driver/zones/2', data],
+    ['driver.setOnline', [data], 'POST', '/me/driver/online', data],
+    ['driver.ping', [], 'POST', '/me/driver/ping'],
+    ['driver.pay', [], 'GET', '/me/driver/pay'],
+    ['driver.availableDeliveries', [], 'GET', '/me/driver/deliveries/available'],
+    ['driver.deliveries', [], 'GET', '/me/driver/deliveries'],
+    ['driver.acceptDelivery', [2], 'POST', '/me/driver/deliveries/2/accept'],
+    ['driver.releaseDelivery', [2, data], 'POST', '/me/driver/deliveries/2/release', data],
+    ['driver.deliveryStep', [2, 'nearby', data], 'POST', '/me/driver/deliveries/2/nearby', data],
+    ['driver.failDelivery', [2, data], 'POST', '/me/driver/deliveries/2/failed', data],
+    ['driver.completeDelivery', [2, data], 'POST', '/me/driver/deliveries/2/delivered', data],
+    ['driver.sendLocation', [data], 'POST', '/me/driver/location', data],
+    ['driver.forgetLocation', [], 'DELETE', '/me/driver/location'],
+    ['myAddresses.list', [], 'GET', '/me/addresses'],
+    ['myAddresses.create', [data], 'POST', '/me/addresses', data],
+    ['myAddresses.edit', [2, data], 'PATCH', '/me/addresses/2', data],
+    ['myAddresses.markMain', [2], 'POST', '/me/addresses/2/main'],
+    ['myAddresses.delete', [2], 'DELETE', '/me/addresses/2'],
+    ['staffDrivers.list', [{ status: 'a', page: 2 }], 'GET', '/staff/drivers?status=a&page=2'],
+    ['staffDrivers.get', [2], 'GET', '/staff/drivers/2'],
+    ['staffDrivers.documentNumber', [2], 'GET', '/staff/drivers/documents/2/number'],
+    ['staffDrivers.approveDocument', [2, data], 'POST', '/staff/drivers/documents/2/approve', data],
+    ['staffDrivers.rejectDocument', [2, data], 'POST', '/staff/drivers/documents/2/reject', data],
+    ['staffDrivers.suspend', [2, data], 'POST', '/staff/drivers/2/suspend', data],
+    ['staffDrivers.reinstate', [2], 'POST', '/staff/drivers/2/reinstate'],
+    ['staffPay.rates', [], 'GET', '/staff/pay/rates'],
+    ['staffPay.addRate', [data], 'POST', '/staff/pay/rates', data],
+    ['staffPay.bands', [], 'GET', '/staff/pay/bands'],
+    ['staffPay.setBands', [data], 'POST', '/staff/pay/bands', data],
+    ['staffPay.payouts', [{ status: 'a' }], 'GET', '/staff/pay/payouts?status=a'],
+    ['staffPay.generatePayouts', [data], 'POST', '/staff/pay/payouts/generate', data],
+    ['staffPay.approvePayout', [2], 'POST', '/staff/pay/payouts/2/approve'],
+    ['staffPay.markPayoutPaid', [2, data], 'POST', '/staff/pay/payouts/2/paid', data],
+    ['staffPay.shifts', [2], 'GET', '/staff/pay/drivers/2/shifts'],
+    ['staffPay.editShift', [2, data], 'PATCH', '/staff/pay/shifts/2', data],
+    ['staffPay.deliveryFees', [], 'GET', '/staff/delivery-fees'],
+    ['staffPay.addDeliveryFee', [data], 'POST', '/staff/delivery-fees', data],
 // The default matters: without it Jest hands rows with no body its done callback in that place.
 ])('%s', async (name, args, method, path, body = undefined) => {
     const fetch = jest.fn(async () => new Response('{"success":true,"response":{"id":1}}'));
@@ -439,6 +539,9 @@ test.each([
     ['ads.uploadImage', [1, 2], '/organizations/1/ad-accounts/2/images'],
     ['portal.uploadDocument', [], '/portal/documents'],
     ['medicalDocuments.upload', [1, 2], '/organizations/1/customers/2/medical-documents'],
+    ['marketplace.uploadOrderProof', [2], '/me/marketplace-orders/2/proof'],
+    ['driver.uploadDocument', [], '/me/driver/documents'],
+    ['driver.completeDelivery', [2], '/me/driver/deliveries/2/delivered'],
 ])('%s sends a FormData as it is', async (name, args, path) => {
     const fetch = jest.fn(async () => new Response('{"success":true,"response":{"id":1}}'));
     const api = new CrmApiV1(BASE).configure({ fetch });
@@ -452,4 +555,25 @@ test.each([
     expect(options.method).toBe('POST');
     expect(options.body).toBe(form);
     expect(options.headers['Content-Type']).toBeUndefined();
+});
+
+test.each([
+    ['deliveries.proofPath', [1, 2], '/organizations/1/deliveries/2/proof'],
+    ['driver.documentPath', [2], '/me/driver/documents/2/file'],
+    ['staffDrivers.documentPath', [2], '/staff/drivers/documents/2/file'],
+])('%s is a path on the API', (name, args, path) => {
+    const [resource, call] = name.split('.');
+
+    expect(new CrmApiV1(BASE)[resource][call](...args)).toBe(path);
+});
+
+test('download passes the cache mode on when it is given', async () => {
+    const fetch = jest.fn(async () => new Response('x'));
+    const api = new CrmApiV1(BASE).configure({ fetch });
+
+    await api.download('/a', { cache: 'no-store' });
+    await api.download('/a');
+
+    expect(fetch.mock.calls[0][1].cache).toBe('no-store');
+    expect(fetch.mock.calls[1][1]).not.toHaveProperty('cache');
 });

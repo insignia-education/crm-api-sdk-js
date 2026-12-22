@@ -52,6 +52,16 @@ import CustomerAddresses from './CustomerAddresses.js';
 import MedicalRecords from './MedicalRecords.js';
 import MedicalDocuments from './MedicalDocuments.js';
 import MedicalAccess from './MedicalAccess.js';
+import Marketplace from './Marketplace.js';
+import OrganizationMarketplace from './OrganizationMarketplace.js';
+import EmployeePaymentMethods from './EmployeePaymentMethods.js';
+import Billing from './Billing.js';
+import Pricing from './Pricing.js';
+import Deliveries from './Deliveries.js';
+import Driver from './Driver.js';
+import MyAddresses from './MyAddresses.js';
+import StaffDrivers from './StaffDrivers.js';
+import StaffPay from './StaffPay.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -118,5 +128,15 @@ export default class CrmApiV1 extends CrmApi {
         this.medicalRecords = new MedicalRecords(this);
         this.medicalDocuments = new MedicalDocuments(this);
         this.medicalAccess = new MedicalAccess(this);
+        this.marketplace = new Marketplace(this);
+        this.organizationMarketplace = new OrganizationMarketplace(this);
+        this.employeePaymentMethods = new EmployeePaymentMethods(this);
+        this.billing = new Billing(this);
+        this.pricing = new Pricing(this);
+        this.deliveries = new Deliveries(this);
+        this.driver = new Driver(this);
+        this.myAddresses = new MyAddresses(this);
+        this.staffDrivers = new StaffDrivers(this);
+        this.staffPay = new StaffPay(this);
     }
 }

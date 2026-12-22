@@ -159,6 +159,13 @@ await api.profile.workExperiences();
 await api.portal.addresses();
 await api.medicalRecords.list(organizationId, customerId);
 // Also: profileAccess, skills, customerDocuments, customerAddresses, medicalDocuments, medicalAccess
+
+// Marketplace, billing, deliveries and drivers
+await api.marketplace.listings({ q: 'chair' });
+await api.organizationMarketplace.orders(organizationId);
+await api.billing.createStripeCheckout(organizationId, data);
+const photo = await api.download(api.driver.documentPath(documentId), { cache: 'no-store' });
+// Also: pricing, employeePaymentMethods, deliveries, myAddresses, staffDrivers, staffPay
 ```
 
 New methods land here in the same task their matching `crm-api` route goes live (see `AGENTS.md`).

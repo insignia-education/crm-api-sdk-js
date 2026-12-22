@@ -172,9 +172,11 @@ export default class CrmClient {
         return `${this.#baseUrl}${this.#withQuery(path, params)}`;
     }
 
-    /** Resolves to the file at `path` as a Blob. Fails like any other request. */
-    async download(path) {
-        return this.#send(path, { method: 'GET', headers: this.#headers() }, (response) => response.blob());
+    /** Resolves to the file at `path` as a Blob. Fails like any other request. cache: the fetch cache mode. */
+    async download(path, { cache } = {}) {
+        const options = { method: 'GET', headers: this.#headers() };
+        if (cache !== undefined) options.cache = cache;
+        return this.#send(path, options, (response) => response.blob());
     }
 
     async upload(path, formData) {
