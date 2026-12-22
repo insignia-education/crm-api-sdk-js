@@ -140,6 +140,13 @@ await api.webhooks.create(organizationId, { url: 'https://example.com/hook', eve
 // Also: domains, brandKit, organizationAddresses, countries, entities, reports, aiKeys, assistants,
 // automations, emailAccounts, telegramBots, telegramGroups
 
+// Connected channels, publishing, ads and Google
+await api.whatsapp.list(organizationId);
+await api.posts.create(organizationId, data);
+await api.ads.insights(organizationId, accountId, { breakdowns: ['age'] });
+// Also: facebookPages, instagramAccounts, threadsAccounts, social, stickers, metaCatalog, youtube,
+// seo, google, places, conversions
+
 // The signed-in customer's own area
 await api.portal.extraFields();
 ```

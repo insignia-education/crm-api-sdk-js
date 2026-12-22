@@ -28,6 +28,20 @@ import Webhooks from './Webhooks.js';
 import EmailAccounts from './EmailAccounts.js';
 import TelegramBots from './TelegramBots.js';
 import TelegramGroups from './TelegramGroups.js';
+import Posts from './Posts.js';
+import Social from './Social.js';
+import FacebookPages from './FacebookPages.js';
+import InstagramAccounts from './InstagramAccounts.js';
+import ThreadsAccounts from './ThreadsAccounts.js';
+import Whatsapp from './Whatsapp.js';
+import Stickers from './Stickers.js';
+import MetaCatalog from './MetaCatalog.js';
+import Ads from './Ads.js';
+import Youtube from './Youtube.js';
+import Seo from './Seo.js';
+import Google from './Google.js';
+import Places from './Places.js';
+import Conversions from './Conversions.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -70,5 +84,19 @@ export default class CrmApiV1 extends CrmApi {
         this.emailAccounts = new EmailAccounts(this);
         this.telegramBots = new TelegramBots(this);
         this.telegramGroups = new TelegramGroups(this);
+        this.posts = new Posts(this);
+        this.social = new Social(this);
+        this.facebookPages = new FacebookPages(this);
+        this.instagramAccounts = new InstagramAccounts(this);
+        this.threadsAccounts = new ThreadsAccounts(this);
+        this.whatsapp = new Whatsapp(this);
+        this.stickers = new Stickers(this);
+        this.metaCatalog = new MetaCatalog(this);
+        this.ads = new Ads(this);
+        this.youtube = new Youtube(this);
+        this.seo = new Seo(this);
+        this.google = new Google(this);
+        this.places = new Places(this);
+        this.conversions = new Conversions(this);
     }
 }

@@ -19,6 +19,9 @@ export default class Conversations {
         return data instanceof FormData ? this.#client.upload(path, data) : this.#client.post(path, data);
     }
 
+    /** Until when the contact can still be written to, as { window }. */
+    messagingWindow(organizationId, conversationId) { return this.#client.get(`/organizations/${organizationId}/conversations/${conversationId}/messaging-window`); }
+
     reactToMessage(organizationId, conversationId, messageId, data) {
         return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/messages/${messageId}/react`, data);
     }
