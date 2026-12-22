@@ -100,6 +100,8 @@ import Bookings from './Bookings.js';
 import MyBookings from './MyBookings.js';
 import PublicBooking from './PublicBooking.js';
 import Segments from './Segments.js';
+import OptOuts from './OptOuts.js';
+import MessagingSettings from './MessagingSettings.js';
 import ScoreRules from './ScoreRules.js';
 
 export default class CrmApiV1 extends CrmApi {
@@ -215,6 +217,8 @@ export default class CrmApiV1 extends CrmApi {
         this.myBookings = new MyBookings(this);
         this.publicBooking = new PublicBooking(this);
         this.segments = new Segments(this);
+        this.optOuts = new OptOuts(this);
+        this.messagingSettings = new MessagingSettings(this);
         this.scoreRules = new ScoreRules(this);
     }
 }

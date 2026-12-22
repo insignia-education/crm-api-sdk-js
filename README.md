@@ -172,6 +172,13 @@ await api.scoreRules.create(organizationId, { name: 'Asks the price', event: 'me
 await api.leads.list(organizationId, { sort: 'score', hot: 1 });
 // Also: segments.list, get, edit, delete and scoreRules.list, edit, delete
 
+// Automations on leads, bookings, tickets, tags, tasks and dates
+const automation = await api.automations.create(organizationId, { title: 'Welcome', trigger: 'lead_created', actions: [{ type: 'add_note', payload: { text: 'New' } }] });
+await api.automations.test(organizationId, automation.id, { lead_id: leadId }); // what it would do
+await api.optOuts.create(organizationId, { customer_id: customerId, channel: 'all', reason: 'asked' });
+await api.messagingSettings.save(organizationId, { quiet_start: '20:00', quiet_end: '08:00' });
+// Also: automations.list, edit, delete, runs; optOuts.list, delete, tagged, convertTagged; messagingSettings.get
+
 // Staff notes
 await api.notes.create(organizationId, { text: 'Prefers mornings', customer_id: customerId });
 // Also: notes.list, edit, delete, pin and unpin
