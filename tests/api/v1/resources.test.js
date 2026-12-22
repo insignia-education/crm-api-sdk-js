@@ -58,6 +58,8 @@ test.each([
     ['contacts.addTag', [1, 2, data], 'PUT', '/organizations/1/customers/2/tags', data],
     ['contacts.removeTag', [1, 2, 3], 'DELETE', '/organizations/1/customers/2/tags/3'],
     ['contacts.duplicates', [1, { page: 2 }], 'GET', '/organizations/1/customers/duplicates?page=2'],
+    ['contacts.timeline', [1, 2, { cursor: 'abc' }], 'GET', '/organizations/1/customers/2/timeline?cursor=abc'],
+    ['leads.timeline', [1, 2], 'GET', '/organizations/1/leads/2/timeline'],
     ['notes.list', [1, { lead_id: 2 }], 'GET', '/organizations/1/notes?lead_id=2'],
     ['notes.create', [1, data], 'PUT', '/organizations/1/notes', data],
     ['notes.edit', [1, 2, data], 'PATCH', '/organizations/1/notes/2', data],

@@ -147,6 +147,10 @@ await api.leads.list(organizationId, { status: 'open' });
 await api.leads.move(organizationId, leadId, { stage_id: stageId });
 // Also: lostReasons, leads.channels and leads.setChannels
 
+// History of a contact or a lead, a page at a time
+const page = await api.contacts.timeline(organizationId, customerId);
+await api.leads.timeline(organizationId, leadId, { cursor: page.next_cursor });
+
 // Staff notes
 await api.notes.create(organizationId, { text: 'Prefers mornings', customer_id: customerId });
 // Also: notes.list, edit, delete, pin and unpin

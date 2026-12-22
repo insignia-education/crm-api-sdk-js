@@ -30,4 +30,6 @@ export default class Contacts {
     /** The merges that can still be undone. */
     merges(organizationId)                 { return this.#client.get(`/organizations/${organizationId}/customers/merges`); }
     undoMerge(organizationId, mergeId)     { return this.#client.post(`/organizations/${organizationId}/customers/merges/${mergeId}/undo`); }
+    /** The contact's history, newest first: { data, next_cursor }. params: { cursor, per_page }. */
+    timeline(organizationId, customerId, params) { return this.#client.get(`/organizations/${organizationId}/customers/${customerId}/timeline`, params); }
 }

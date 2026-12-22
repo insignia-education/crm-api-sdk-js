@@ -22,6 +22,8 @@ export default class Leads {
     /** data: { lost_reason_id }. */
     lost(organizationId, leadId, data)   { return this.#client.post(`/organizations/${organizationId}/leads/${leadId}/lost`, data); }
     reopen(organizationId, leadId)       { return this.#client.post(`/organizations/${organizationId}/leads/${leadId}/reopen`); }
+    /** The lead's history, newest first: { data, next_cursor }. params: { cursor, per_page }. */
+    timeline(organizationId, leadId, params) { return this.#client.get(`/organizations/${organizationId}/leads/${leadId}/timeline`, params); }
 
     /** The fields of leads with this lead's answers, keyed by field id. */
     extraFields(organizationId, leadId)  { return this.#client.get(`/organizations/${organizationId}/leads/${leadId}/extra-fields`); }
