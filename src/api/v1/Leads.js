@@ -4,15 +4,15 @@ export default class Leads {
     constructor(client) { this.#client = client; }
 
     /**
-     * A page of leads, newest first. params: { pipeline_id, stage_id, status, user_id (0: without owner), customer_id,
+     * A page of leads, newest first. params: { pipeline_id, stage_id, status, user_id (0: without owner), customer_id, company_id,
      * created_from, created_to, closed_from, closed_to, page, per_page }.
      */
     list(organizationId, params)         { return this.#client.get(`/organizations/${organizationId}/leads`, params); }
     /** The lead with its history. */
     get(organizationId, leadId)          { return this.#client.get(`/organizations/${organizationId}/leads/${leadId}`); }
-    /** data: { customer_id, title, pipeline_id, stage_id, user_id, conversation_id, amount, currency_id }. */
+    /** data: { customer_id, title, pipeline_id, stage_id, user_id, conversation_id, amount, currency_id, company_id }. */
     create(organizationId, data)         { return this.#client.put(`/organizations/${organizationId}/leads`, data); }
-    /** data: { title, user_id, conversation_id, amount, currency_id }. Stage and status have their own methods. */
+    /** data: { title, user_id, conversation_id, amount, currency_id, company_id }. Stage and status have their own methods. */
     edit(organizationId, leadId, data)   { return this.#client.patch(`/organizations/${organizationId}/leads/${leadId}`, data); }
     delete(organizationId, leadId)       { return this.#client.del(`/organizations/${organizationId}/leads/${leadId}`); }
 

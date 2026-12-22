@@ -83,6 +83,7 @@ import McpConsent from './McpConsent.js';
 import Pipelines from './Pipelines.js';
 import LostReasons from './LostReasons.js';
 import Leads from './Leads.js';
+import Companies from './Companies.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -180,5 +181,6 @@ export default class CrmApiV1 extends CrmApi {
         this.pipelines = new Pipelines(this);
         this.lostReasons = new LostReasons(this);
         this.leads = new Leads(this);
+        this.companies = new Companies(this);
     }
 }

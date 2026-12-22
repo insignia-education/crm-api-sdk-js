@@ -147,6 +147,11 @@ await api.leads.list(organizationId, { status: 'open' });
 await api.leads.move(organizationId, leadId, { stage_id: stageId });
 // Also: lostReasons, leads.channels and leads.setChannels
 
+// Companies and their contacts
+await api.companies.list(organizationId, { search: 'acme' });
+await api.companies.setCustomer(organizationId, companyId, customerId, { position: 'Buyer', is_main: true });
+// Also: companies.get, create, edit, delete, removeCustomer, extra fields and tags
+
 // Extra fields of contacts, leads or companies, and a lead's answers and tags
 await api.extraFields.list(organizationId, { applies_to: 'lead' });
 await api.leads.setExtraField(organizationId, leadId, fieldId, { value: optionId });
