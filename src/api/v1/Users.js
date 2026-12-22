@@ -7,4 +7,6 @@ export default class Users {
     edit(username, data)  { return this.#client.patch(`/users/${username}`, data); }
     /** Sellers-and-above only. */
     organizations(username) { return this.#client.get(`/users/${username}/organizations`); }
+    /** The user's customer record with the organizations linked to it. */
+    customerProfile(username) { return this.#client.get(`/users/${username}/customer-profile`); }
 }

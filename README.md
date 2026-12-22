@@ -93,14 +93,30 @@ await api.auth.confirmEmailCode({ code: '123456' });
 
 // Logout — clears the session cookie server-side
 await api.auth.logout();
+
+// Facebook sign-in, password reset, passkey sign-in
+await api.auth.facebookLogin({ access_token: 'facebook-access-token' });
+await api.auth.forgotPassword({ email: 'user@example.com' });
+await api.auth.resetPassword({ token: 'emailed-token', password: 'secret', password_confirmation: 'secret' });
+const options = await api.auth.webauthnLoginOptions();
+await api.auth.webauthnLogin({ credential }); // the browser's answer to those options
+
+// Invited customers
+await api.auth.registerCustomerCheck({ organization_id: 1, customer_id: 2, code: 'ABC123' });
+await api.auth.registerCustomer(data);       // also loginCustomer(data), registerCustomerGoogle(data)
+
+// Sign-in with an emailed link
+await api.customerAuth.requestLoginLink({ email: 'user@example.com' });
+await api.customerAuth.consumeLoginLink({ token: 'emailed-token' });
 ```
 
 ---
 
 ## Resources
 
-Only `auth` is wrapped right now — `crm-api`'s other routes are mid-rebuild. New resource classes
-land here in the same task their matching `crm-api` route goes live (see `AGENTS.md`).
+Besides `auth` and `customerAuth`: `users`, `twoFactor`, `webauthn` (passkey management),
+`portal.acceptOrganizationConsent()` and `broadcasting.auth()` for private live-update channels. New
+methods land here in the same task their matching `crm-api` route goes live (see `AGENTS.md`).
 
 ---
 
