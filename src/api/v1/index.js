@@ -75,6 +75,11 @@ import Avatars from './Avatars.js';
 import Prompts from './Prompts.js';
 import Heygen from './Heygen.js';
 import Replicate from './Replicate.js';
+import AdminStatistics from './AdminStatistics.js';
+import AiModels from './AiModels.js';
+import GithubActions from './GithubActions.js';
+import CoverageReports from './CoverageReports.js';
+import McpConsent from './McpConsent.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -164,5 +169,10 @@ export default class CrmApiV1 extends CrmApi {
         this.prompts = new Prompts(this);
         this.heygen = new Heygen(this);
         this.replicate = new Replicate(this);
+        this.adminStatistics = new AdminStatistics(this);
+        this.aiModels = new AiModels(this);
+        this.githubActions = new GithubActions(this);
+        this.coverageReports = new CoverageReports(this);
+        this.mcpConsent = new McpConsent(this);
     }
 }

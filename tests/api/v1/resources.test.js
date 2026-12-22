@@ -561,6 +561,19 @@ test.each([
     ['candidateDocuments.list', [{ customer_document_type_id: 2 }], 'GET', '/me/documents?customer_document_type_id=2'],
     ['candidateDocuments.delete', [2], 'DELETE', '/me/documents/2'],
     ['languages.list', [], 'GET', '/languages'],
+    ['organizations.checkUsername', [{ username: 'acme', organization_id: null }], 'GET', '/organizations/check-username?username=acme'],
+    ['adminStatistics.subscriptions', [], 'GET', '/admin/statistics/subscriptions'],
+    ['adminStatistics.conversations', [], 'GET', '/admin/statistics/conversations'],
+    ['aiModels.providers', [], 'GET', '/admin/ai-models/providers'],
+    ['aiModels.live', [2], 'GET', '/admin/ai-models/providers/2/live'],
+    ['aiModels.list', [], 'GET', '/admin/ai-models'],
+    ['aiModels.enable', [data], 'POST', '/admin/ai-models', data],
+    ['aiModels.edit', [2, data], 'PUT', '/admin/ai-models/2', data],
+    ['githubActions.status', [{ limit: 5 }], 'GET', '/admin/actions/status?limit=5'],
+    ['githubActions.jobs', ['crm-api', 2], 'GET', '/admin/actions/crm-api/runs/2/jobs'],
+    ['githubActions.rerunJob', ['crm-api', 2], 'POST', '/admin/actions/crm-api/jobs/2/rerun'],
+    ['mcpConsent.request', [data], 'GET', '/mcp/oauth/request?key=val'],
+    ['mcpConsent.answer', [data], 'POST', '/mcp/oauth/answer', data],
     ['compositions.shared', ['tok'], 'GET', '/public/compositions/tok'],
     ['compositions.list', [1, { kind: 'video' }], 'GET', '/organizations/1/compositions?kind=video'],
     ['compositions.get', [1, 2], 'GET', '/organizations/1/compositions/2'],
@@ -659,6 +672,7 @@ test('download passes the cache mode on when it is given', async () => {
 
 test.each([
     ['jobOffers.documentPdfUrl', [2, 3], '/me/offers/2/documents/3/pdf'],
+    ['coverageReports.url', ['crm-api'], '/admin/coverage/crm-api'],
     ['organizationJobs.offerDocumentPdfUrl', [1, 2, 3, 4, 5], '/organizations/1/jobs/2/applications/3/offers/4/documents/5/pdf'],
 ])('%s is a full address', (name, args, path) => {
     const [resource, call] = name.split('.');
