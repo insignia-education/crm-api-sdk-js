@@ -641,6 +641,11 @@ test.each([
     ['githubActions.rerunJob', ['crm-api', 2], 'POST', '/admin/actions/crm-api/jobs/2/rerun'],
     ['mcpConsent.request', [data], 'GET', '/mcp/oauth/request?key=val'],
     ['mcpConsent.answer', [data], 'POST', '/mcp/oauth/answer', data],
+    ['organizations.publicProfile', ['acme'], 'GET', '/organizations/public/acme'],
+    ['guestOrders.checkout', [data], 'POST', '/marketplace/guest/checkout', data],
+    ['guestOrders.get', ['tok'], 'GET', '/marketplace/guest/orders/tok'],
+    ['guestOrders.createPaypalOrder', ['tok'], 'POST', '/marketplace/guest/orders/tok/paypal/create'],
+    ['guestOrders.capturePaypalOrder', ['tok'], 'POST', '/marketplace/guest/orders/tok/paypal/capture'],
     ['compositions.shared', ['tok'], 'GET', '/public/compositions/tok'],
     ['compositions.list', [1, { kind: 'video' }], 'GET', '/organizations/1/compositions?kind=video'],
     ['compositions.get', [1, 2], 'GET', '/organizations/1/compositions/2'],
@@ -712,6 +717,7 @@ test.each([
 
 test.each([
     ['files.upload', [], '/files/upload'],
+    ['guestOrders.uploadProof', ['tok'], '/marketplace/guest/orders/tok/proof'],
     ['conversations.sendMessage', [1, 2], '/organizations/1/conversations/2/messages'],
     ['whatsapp.uploadTemplateSample', [1, 2], '/organizations/1/whatsapp/2/template-samples'],
     ['ads.uploadImage', [1, 2], '/organizations/1/ad-accounts/2/images'],

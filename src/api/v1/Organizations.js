@@ -8,6 +8,8 @@ export default class Organizations {
     search(organizationId, params)  { return this.#client.get(`/organizations/${organizationId}/search`, params); }
     /** Whether { username } is free, or already belongs to { organization_id }. Resolves with { available }. */
     checkUsername(params)           { return this.#client.get('/organizations/check-username', params); }
+    /** What anyone may see of the organization with this username. */
+    publicProfile(username)         { return this.#client.get(`/organizations/public/${username}`); }
     list(params)                    { return this.#client.get('/organizations', params); }
     get(organizationId)             { return this.#client.get(`/organizations/${organizationId}`); }
     create(data)                    { return this.#client.put('/organizations', data); }

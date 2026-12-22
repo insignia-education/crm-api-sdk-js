@@ -214,6 +214,11 @@ await api.billing.createStripeCheckout(organizationId, data);
 const photo = await api.download(api.driver.documentPath(documentId), { cache: 'no-store' });
 // Also: pricing, employeePaymentMethods, deliveries, myAddresses, staffDrivers, staffPay
 
+// Buying without an account; the order's private token is the only key
+const order = await api.guestOrders.checkout(data);
+await api.guestOrders.get(token);
+// Also: guestOrders.uploadProof, createPaypalOrder, capturePaypalOrder and organizations.publicProfile
+
 // Jobs and hiring
 await api.jobs.list({ q: 'developer' });
 await api.organizationJobs.applications(organizationId, jobId);

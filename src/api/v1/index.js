@@ -88,6 +88,7 @@ import Tasks from './Tasks.js';
 import Companies from './Companies.js';
 import ImportSources from './ImportSources.js';
 import WorkSummary from './WorkSummary.js';
+import GuestOrders from './GuestOrders.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -190,5 +191,6 @@ export default class CrmApiV1 extends CrmApi {
         this.companies = new Companies(this);
         this.importSources = new ImportSources(this);
         this.workSummary = new WorkSummary(this);
+        this.guestOrders = new GuestOrders(this);
     }
 }
