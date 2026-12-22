@@ -23,6 +23,15 @@ export default class Leads {
     lost(organizationId, leadId, data)   { return this.#client.post(`/organizations/${organizationId}/leads/${leadId}/lost`, data); }
     reopen(organizationId, leadId)       { return this.#client.post(`/organizations/${organizationId}/leads/${leadId}/reopen`); }
 
+    /** The fields of leads with this lead's answers, keyed by field id. */
+    extraFields(organizationId, leadId)  { return this.#client.get(`/organizations/${organizationId}/leads/${leadId}/extra-fields`); }
+    /** data: { value, file_id }; value is an option id for a select and a list of them for a multiselect. */
+    setExtraField(organizationId, leadId, fieldId, data) { return this.#client.put(`/organizations/${organizationId}/leads/${leadId}/extra-fields/${fieldId}`, data); }
+    deleteExtraField(organizationId, leadId, fieldId, valueId) { return this.#client.del(`/organizations/${organizationId}/leads/${leadId}/extra-fields/${fieldId}/${valueId}`); }
+    /** Both resolve to the lead's tag ids. */
+    addTag(organizationId, leadId, tagId)    { return this.#client.put(`/organizations/${organizationId}/leads/${leadId}/tags/${tagId}`); }
+    removeTag(organizationId, leadId, tagId) { return this.#client.del(`/organizations/${organizationId}/leads/${leadId}/tags/${tagId}`); }
+
     /** Which channels create leads from incoming messages: { whatsapp, instagram, facebook, telegram }. */
     channels(organizationId)             { return this.#client.get(`/organizations/${organizationId}/lead-channels`); }
     /** data: { channel: boolean }; channels not named stay as they are. */

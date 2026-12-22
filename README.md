@@ -147,6 +147,11 @@ await api.leads.list(organizationId, { status: 'open' });
 await api.leads.move(organizationId, leadId, { stage_id: stageId });
 // Also: lostReasons, leads.channels and leads.setChannels
 
+// Extra fields of contacts, leads or companies, and a lead's answers and tags
+await api.extraFields.list(organizationId, { applies_to: 'lead' });
+await api.leads.setExtraField(organizationId, leadId, fieldId, { value: optionId });
+await api.leads.addTag(organizationId, leadId, tagId);
+
 // Connected channels, publishing, ads and Google
 await api.whatsapp.list(organizationId);
 await api.posts.create(organizationId, data);
