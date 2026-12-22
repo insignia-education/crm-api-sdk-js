@@ -147,6 +147,10 @@ await api.leads.list(organizationId, { status: 'open' });
 await api.leads.move(organizationId, leadId, { stage_id: stageId });
 // Also: lostReasons, leads.channels and leads.setChannels
 
+// Staff notes
+await api.notes.create(organizationId, { text: 'Prefers mornings', customer_id: customerId });
+// Also: notes.list, edit, delete, pin and unpin
+
 // Tasks
 await api.tasks.create(organizationId, { title: 'Call back', due_at: '2027-01-05T10:00' });
 await api.tasks.complete(organizationId, taskId, { result: 'Done' });
