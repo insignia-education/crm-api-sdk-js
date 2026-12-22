@@ -176,6 +176,11 @@ await api.extraFields.list(organizationId, { applies_to: 'lead' });
 await api.leads.setExtraField(organizationId, leadId, fieldId, { value: optionId });
 await api.leads.addTag(organizationId, leadId, tagId);
 
+// Sales reports, and each of them as a CSV Blob
+const report = await api.reports.newLeads(organizationId, { from, to, user_id: userId });
+const file = await api.reports.csv(organizationId, 'new-leads', { from, to, lang: 'en' });
+// Also: reports.funnel, sales, responseTime and tasks
+
 // Importing from another CRM
 const source = await api.importSources.create(organizationId, { type: 'kommo', account, token });
 await api.importSources.test(organizationId, source.id);

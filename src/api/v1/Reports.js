@@ -17,4 +17,23 @@ export default class Reports {
     instagramBestTimes(organizationId, params) { return this.#client.get(`/organizations/${organizationId}/reports/instagram/best-times`, params); }
     /** data: { instagram_id }. */
     instagramSync(organizationId, data)   { return this.#client.post(`/organizations/${organizationId}/reports/instagram/sync`, data); }
+
+    // Sales reports. params: { from, to, pipeline_id, user_id (0: nobody), source }. Days are the organization's and
+    // the answer says which were used: { from, to, timezone, ... }.
+
+    /** Leads created per day, by source and by owner, next to the period of the same length just before. */
+    newLeads(organizationId, params)     { return this.#client.get(`/organizations/${organizationId}/reports/new-leads`, params); }
+    /** How far the leads created in the period got, stage by stage of one pipeline. */
+    funnel(organizationId, params)       { return this.#client.get(`/organizations/${organizationId}/reports/funnel`, params); }
+    /** Won and lost leads by their owner at closing, with amounts per currency. */
+    sales(organizationId, params)        { return this.#client.get(`/organizations/${organizationId}/reports/sales`, params); }
+    /** How long customers waited for a reply, for the team, per member and for assistants. */
+    responseTime(organizationId, params) { return this.#client.get(`/organizations/${organizationId}/reports/response-time`, params); }
+    /** Tasks done, done late and overdue, per member. */
+    tasks(organizationId, params)        { return this.#client.get(`/organizations/${organizationId}/reports/tasks`, params); }
+    /**
+     * A sales report as a CSV Blob. report: 'new-leads' | 'funnel' | 'sales' | 'response-time' | 'tasks';
+     * params also takes lang: 'en' | 'es', the language of the file.
+     */
+    csv(organizationId, report, params)  { return this.#client.download(`/organizations/${organizationId}/reports/${report}`, { params: { ...params, format: 'csv' } }); }
 }

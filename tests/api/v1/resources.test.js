@@ -207,6 +207,11 @@ test.each([
     ['reports.instagramAudience', [1], 'GET', '/organizations/1/reports/instagram/audience'],
     ['reports.instagramBestTimes', [1], 'GET', '/organizations/1/reports/instagram/best-times'],
     ['reports.instagramSync', [1, data], 'POST', '/organizations/1/reports/instagram/sync', data],
+    ['reports.newLeads', [1, { from: '2026-01-01', to: '2026-01-31' }], 'GET', '/organizations/1/reports/new-leads?from=2026-01-01&to=2026-01-31'],
+    ['reports.funnel', [1, { pipeline_id: 2 }], 'GET', '/organizations/1/reports/funnel?pipeline_id=2'],
+    ['reports.sales', [1, { user_id: 0 }], 'GET', '/organizations/1/reports/sales?user_id=0'],
+    ['reports.responseTime', [1, { source: 'whatsapp' }], 'GET', '/organizations/1/reports/response-time?source=whatsapp'],
+    ['reports.tasks', [1], 'GET', '/organizations/1/reports/tasks'],
     ['aiKeys.list', [1, { provider: 'claude' }], 'GET', '/organizations/1/ai-keys?provider=claude'],
     ['aiKeys.create', [1, data], 'POST', '/organizations/1/ai-keys', data],
     ['aiKeys.edit', [1, 2, data], 'PUT', '/organizations/1/ai-keys/2', data],
@@ -770,4 +775,12 @@ test('importSources.report resolves to the CSV as a Blob', async () => {
 
     expect(await (await api.importSources.report(1, 2, 3)).text()).toBe('a,b');
     expect(fetch.mock.calls[0][0]).toBe(`${BASE}/api/v1/organizations/1/import-sources/2/runs/3/report`);
+});
+
+test('reports.csv resolves to the CSV as a Blob', async () => {
+    const fetch = jest.fn(async () => new Response('a,b'));
+    const api = new CrmApiV1(BASE).configure({ fetch });
+
+    expect(await (await api.reports.csv(1, 'response-time', { from: '2026-01-01', user_id: undefined, lang: 'es' })).text()).toBe('a,b');
+    expect(fetch.mock.calls[0][0]).toBe(`${BASE}/api/v1/organizations/1/reports/response-time?from=2026-01-01&lang=es&format=csv`);
 });
