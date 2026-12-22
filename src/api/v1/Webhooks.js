@@ -11,4 +11,8 @@ export default class Webhooks {
     toggle(organizationId, webhookId)     { return this.#client.post(`/organizations/${organizationId}/webhooks/${webhookId}/toggle`); }
     regenerateSecret(organizationId, webhookId) { return this.#client.post(`/organizations/${organizationId}/webhooks/${webhookId}/regenerate-secret`); }
     delete(organizationId, webhookId)     { return this.#client.del(`/organizations/${organizationId}/webhooks/${webhookId}`); }
+    /** A page of the events sent, or waiting to be, newest first. params: { page, per_page }. */
+    deliveries(organizationId, webhookId, params) { return this.#client.get(`/organizations/${organizationId}/webhooks/${webhookId}/deliveries`, params); }
+    /** Sends one again now, under the same event id. */
+    resend(organizationId, webhookId, deliveryId) { return this.#client.post(`/organizations/${organizationId}/webhooks/${webhookId}/deliveries/${deliveryId}/resend`); }
 }

@@ -12,6 +12,10 @@ export default class ImportSources {
     create(organizationId, data)         { return this.#client.put(`/organizations/${organizationId}/import-sources`, data); }
     /** data: { token } to replace it, { updates: boolean } to stop or restart the hourly updates. */
     edit(organizationId, sourceId, data) { return this.#client.patch(`/organizations/${organizationId}/import-sources/${sourceId}`, data); }
+    /** A CSV file as a source: formData with `file`. Resolves to the source with sample rows and suggested columns. */
+    upload(organizationId, formData)     { return this.#client.upload(`/organizations/${organizationId}/import-sources/csv`, formData); }
+    /** data: { columns: { name, first_name, last_name, phone, email, position, company, tags, fields } }. Starts reading the file. */
+    columns(organizationId, sourceId, data) { return this.#client.put(`/organizations/${organizationId}/import-sources/${sourceId}/columns`, data); }
     /** Forgets the token and removes the source. What was imported stays. */
     delete(organizationId, sourceId)     { return this.#client.del(`/organizations/${organizationId}/import-sources/${sourceId}`); }
     /** { ok, error, account, can_list_users }. */

@@ -309,6 +309,15 @@ try {
 
 ---
 
+## Broadcasts, files, web forms and web chat
+
+`broadcasts`, `exports`, `forms`, `webchats` and `leadSources` manage them; `importSources.upload` and
+`importSources.columns` import a CSV file; `webhooks.deliveries` and `webhooks.resend` show and repeat what was sent.
+`publicForms` and `publicWebchat` are what a visitor uses, without a session; a chat visitor's token is passed to each
+`publicWebchat` call and sent in a header.
+
+---
+
 ## Running tests
 
 ```bash

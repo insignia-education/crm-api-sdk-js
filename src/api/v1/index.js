@@ -103,6 +103,13 @@ import Segments from './Segments.js';
 import OptOuts from './OptOuts.js';
 import MessagingSettings from './MessagingSettings.js';
 import ScoreRules from './ScoreRules.js';
+import Broadcasts from './Broadcasts.js';
+import Exports from './Exports.js';
+import Webchats from './Webchats.js';
+import LeadSources from './LeadSources.js';
+import Forms from './Forms.js';
+import PublicForms from './PublicForms.js';
+import PublicWebchat from './PublicWebchat.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -220,5 +227,12 @@ export default class CrmApiV1 extends CrmApi {
         this.optOuts = new OptOuts(this);
         this.messagingSettings = new MessagingSettings(this);
         this.scoreRules = new ScoreRules(this);
+        this.broadcasts = new Broadcasts(this);
+        this.exports = new Exports(this);
+        this.webchats = new Webchats(this);
+        this.leadSources = new LeadSources(this);
+        this.forms = new Forms(this);
+        this.publicForms = new PublicForms(this);
+        this.publicWebchat = new PublicWebchat(this);
     }
 }

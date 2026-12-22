@@ -152,8 +152,8 @@ export default class CrmClient {
         return data?.success ? data.response : data;
     }
 
-    async #request(method, path, body = null) {
-        const options = { method, headers: this.#headers(body !== null) };
+    async #request(method, path, body = null, headers = null) {
+        const options = { method, headers: { ...this.#headers(body !== null), ...headers } };
         if (body !== null) options.body = JSON.stringify(body);
         return this.#send(path, options, (response) => this.#unwrap(response));
     }
@@ -194,8 +194,9 @@ export default class CrmClient {
         );
     }
 
-    get(path, params = null)  { return this.#request('GET', this.#withQuery(path, params)); }
-    post(path, body = null) { return this.#request('POST',   path, body); }
+    /** headers: extra headers for this request only. */
+    get(path, params = null, headers = null) { return this.#request('GET', this.#withQuery(path, params), null, headers); }
+    post(path, body = null, headers = null)  { return this.#request('POST', path, body, headers); }
     put(path, body = null)  { return this.#request('PUT',    path, body); }
     patch(path, body = null){ return this.#request('PATCH',  path, body); }
     del(path, body = null)  { return this.#request('DELETE', path, body); }
