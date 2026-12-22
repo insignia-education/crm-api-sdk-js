@@ -147,6 +147,10 @@ await api.ads.insights(organizationId, accountId, { breakdowns: ['age'] });
 // Also: facebookPages, instagramAccounts, threadsAccounts, social, stickers, metaCatalog, youtube,
 // seo, google, places, conversions
 
+// The calendar, and the member's own connected accounts
+await api.events.list(organizationId, { from, to });
+await api.myConnectors.list(organizationId);
+
 // The signed-in customer's own area
 await api.portal.extraFields();
 ```

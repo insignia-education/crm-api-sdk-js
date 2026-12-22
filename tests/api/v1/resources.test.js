@@ -326,6 +326,17 @@ test.each([
     ['conversions.delete', [1, 2], 'DELETE', '/organizations/1/conversions/2'],
     ['conversions.test', [1, 2, data], 'POST', '/organizations/1/conversions/2/test', data],
     ['conversions.log', [1], 'GET', '/organizations/1/conversions/log'],
+    ['events.list', [1, { from: 'a', to: 'b' }], 'GET', '/organizations/1/events?from=a&to=b'],
+    ['events.get', [1, 2], 'GET', '/organizations/1/events/2'],
+    ['events.create', [1, data], 'PUT', '/organizations/1/events', data],
+    ['events.edit', [1, 2, data], 'PATCH', '/organizations/1/events/2', data],
+    ['events.delete', [1, 2], 'DELETE', '/organizations/1/events/2'],
+    ['events.customers', [1, { search: 'ann' }], 'GET', '/organizations/1/events/customers?search=ann'],
+    ['myConnectors.list', [1], 'GET', '/organizations/1/me/connectors'],
+    ['myConnectors.connectGoogleCalendar', [1], 'POST', '/organizations/1/me/connectors/google-calendar'],
+    ['myConnectors.delete', [1, 2], 'DELETE', '/organizations/1/me/connectors/2'],
+    ['myConnectors.events', [1, 2, { from: 'a' }], 'GET', '/organizations/1/me/connectors/2/events?from=a'],
+    ['myConnectors.createEvent', [1, 2, data], 'POST', '/organizations/1/me/connectors/2/events', data],
 // The default matters: without it Jest hands rows with no body its done callback in that place.
 ])('%s', async (name, args, method, path, body = undefined) => {
     const fetch = jest.fn(async () => new Response('{"success":true,"response":{"id":1}}'));

@@ -42,6 +42,8 @@ import Seo from './Seo.js';
 import Google from './Google.js';
 import Places from './Places.js';
 import Conversions from './Conversions.js';
+import Events from './Events.js';
+import MyConnectors from './MyConnectors.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -98,5 +100,7 @@ export default class CrmApiV1 extends CrmApi {
         this.google = new Google(this);
         this.places = new Places(this);
         this.conversions = new Conversions(this);
+        this.events = new Events(this);
+        this.myConnectors = new MyConnectors(this);
     }
 }
