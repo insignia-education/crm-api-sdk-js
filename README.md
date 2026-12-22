@@ -140,6 +140,12 @@ await api.webhooks.create(organizationId, { url: 'https://example.com/hook', eve
 // Also: domains, brandKit, organizationAddresses, countries, entities, reports, aiKeys, assistants,
 // automations, emailAccounts, telegramBots, telegramGroups
 
+// Sales pipelines and leads
+await api.pipelines.list(organizationId);
+await api.leads.list(organizationId, { status: 'open' });
+await api.leads.move(organizationId, leadId, { stage_id: stageId });
+// Also: lostReasons, leads.channels and leads.setChannels
+
 // Connected channels, publishing, ads and Google
 await api.whatsapp.list(organizationId);
 await api.posts.create(organizationId, data);

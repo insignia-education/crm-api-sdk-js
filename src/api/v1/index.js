@@ -80,6 +80,9 @@ import AiModels from './AiModels.js';
 import GithubActions from './GithubActions.js';
 import CoverageReports from './CoverageReports.js';
 import McpConsent from './McpConsent.js';
+import Pipelines from './Pipelines.js';
+import LostReasons from './LostReasons.js';
+import Leads from './Leads.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -174,5 +177,8 @@ export default class CrmApiV1 extends CrmApi {
         this.githubActions = new GithubActions(this);
         this.coverageReports = new CoverageReports(this);
         this.mcpConsent = new McpConsent(this);
+        this.pipelines = new Pipelines(this);
+        this.lostReasons = new LostReasons(this);
+        this.leads = new Leads(this);
     }
 }

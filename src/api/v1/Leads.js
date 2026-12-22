@@ -1,0 +1,30 @@
+/** An organization's leads, and the channels whose incoming messages create them. */
+export default class Leads {
+    #client;
+    constructor(client) { this.#client = client; }
+
+    /**
+     * A page of leads, newest first. params: { pipeline_id, stage_id, status, user_id (0: without owner), customer_id,
+     * created_from, created_to, closed_from, closed_to, page, per_page }.
+     */
+    list(organizationId, params)         { return this.#client.get(`/organizations/${organizationId}/leads`, params); }
+    /** The lead with its history. */
+    get(organizationId, leadId)          { return this.#client.get(`/organizations/${organizationId}/leads/${leadId}`); }
+    /** data: { customer_id, title, pipeline_id, stage_id, user_id, conversation_id, amount, currency_id }. */
+    create(organizationId, data)         { return this.#client.put(`/organizations/${organizationId}/leads`, data); }
+    /** data: { title, user_id, conversation_id, amount, currency_id }. Stage and status have their own methods. */
+    edit(organizationId, leadId, data)   { return this.#client.patch(`/organizations/${organizationId}/leads/${leadId}`, data); }
+    delete(organizationId, leadId)       { return this.#client.del(`/organizations/${organizationId}/leads/${leadId}`); }
+
+    /** data: { stage_id, pipeline_id }; pipeline_id when the stage is in another pipeline. */
+    move(organizationId, leadId, data)   { return this.#client.post(`/organizations/${organizationId}/leads/${leadId}/move`, data); }
+    won(organizationId, leadId)          { return this.#client.post(`/organizations/${organizationId}/leads/${leadId}/won`); }
+    /** data: { lost_reason_id }. */
+    lost(organizationId, leadId, data)   { return this.#client.post(`/organizations/${organizationId}/leads/${leadId}/lost`, data); }
+    reopen(organizationId, leadId)       { return this.#client.post(`/organizations/${organizationId}/leads/${leadId}/reopen`); }
+
+    /** Which channels create leads from incoming messages: { whatsapp, instagram, facebook, telegram }. */
+    channels(organizationId)             { return this.#client.get(`/organizations/${organizationId}/lead-channels`); }
+    /** data: { channel: boolean }; channels not named stay as they are. */
+    setChannels(organizationId, data)    { return this.#client.patch(`/organizations/${organizationId}/lead-channels`, data); }
+}
