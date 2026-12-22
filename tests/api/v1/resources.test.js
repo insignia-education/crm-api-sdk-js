@@ -77,6 +77,23 @@ test.each([
     ['tasks.createType', [1, data], 'PUT', '/organizations/1/task-types', data],
     ['tasks.editType', [1, 2, data], 'PATCH', '/organizations/1/task-types/2', data],
     ['tasks.deleteType', [1, 2], 'DELETE', '/organizations/1/task-types/2'],
+    ['importSources.list', [1], 'GET', '/organizations/1/import-sources'],
+    ['importSources.create', [1, data], 'PUT', '/organizations/1/import-sources', data],
+    ['importSources.edit', [1, 2, data], 'PATCH', '/organizations/1/import-sources/2', data],
+    ['importSources.delete', [1, 2], 'DELETE', '/organizations/1/import-sources/2'],
+    ['importSources.test', [1, 2], 'POST', '/organizations/1/import-sources/2/test'],
+    ['importSources.cutover', [1, 2], 'POST', '/organizations/1/import-sources/2/cutover'],
+    ['importSources.totals', [1, 2], 'GET', '/organizations/1/import-sources/2/totals'],
+    ['importSources.runs', [1, 2], 'GET', '/organizations/1/import-sources/2/runs'],
+    ['importSources.run', [1, 2, 3], 'GET', '/organizations/1/import-sources/2/runs/3'],
+    ['importSources.start', [1, 2, data], 'PUT', '/organizations/1/import-sources/2/runs', data],
+    ['importSources.pause', [1, 2, 3], 'POST', '/organizations/1/import-sources/2/runs/3/pause'],
+    ['importSources.resume', [1, 2, 3], 'POST', '/organizations/1/import-sources/2/runs/3/resume'],
+    ['importSources.cancel', [1, 2, 3], 'POST', '/organizations/1/import-sources/2/runs/3/cancel'],
+    ['importSources.issues', [1, 2, 3, { page: 2 }], 'GET', '/organizations/1/import-sources/2/runs/3/issues?page=2'],
+    ['importSources.mapping', [1, 2], 'GET', '/organizations/1/import-sources/2/mapping'],
+    ['importSources.setMapping', [1, 2, data], 'PATCH', '/organizations/1/import-sources/2/mapping', data],
+    ['importSources.origin', [1, 'lead', 2], 'GET', '/organizations/1/imported/lead/2'],
     ['companies.list', [1, { search: 'acme' }], 'GET', '/organizations/1/companies?search=acme'],
     ['companies.get', [1, 2], 'GET', '/organizations/1/companies/2'],
     ['companies.create', [1, data], 'PUT', '/organizations/1/companies', data],
@@ -741,4 +758,12 @@ test.each([
     const [resource, call] = name.split('.');
 
     expect(new CrmApiV1(BASE)[resource][call](...args)).toBe(`${BASE}/api/v1${path}`);
+});
+
+test('importSources.report resolves to the CSV as a Blob', async () => {
+    const fetch = jest.fn(async () => new Response('a,b'));
+    const api = new CrmApiV1(BASE).configure({ fetch });
+
+    expect(await (await api.importSources.report(1, 2, 3)).text()).toBe('a,b');
+    expect(fetch.mock.calls[0][0]).toBe(`${BASE}/api/v1/organizations/1/import-sources/2/runs/3/report`);
 });

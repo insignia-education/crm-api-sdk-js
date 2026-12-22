@@ -86,6 +86,7 @@ import Leads from './Leads.js';
 import Notes from './Notes.js';
 import Tasks from './Tasks.js';
 import Companies from './Companies.js';
+import ImportSources from './ImportSources.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -186,5 +187,6 @@ export default class CrmApiV1 extends CrmApi {
         this.notes = new Notes(this);
         this.tasks = new Tasks(this);
         this.companies = new Companies(this);
+        this.importSources = new ImportSources(this);
     }
 }

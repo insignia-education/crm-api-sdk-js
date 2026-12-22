@@ -170,6 +170,12 @@ await api.extraFields.list(organizationId, { applies_to: 'lead' });
 await api.leads.setExtraField(organizationId, leadId, fieldId, { value: optionId });
 await api.leads.addTag(organizationId, leadId, tagId);
 
+// Importing from another CRM
+const source = await api.importSources.create(organizationId, { type: 'kommo', account, token });
+await api.importSources.test(organizationId, source.id);
+await api.importSources.start(organizationId, source.id, { mode: 'fetch' });
+// Also: runs, mapping and setMapping, issues, report, cutover, totals and origin
+
 // Connected channels, publishing, ads and Google
 await api.whatsapp.list(organizationId);
 await api.posts.create(organizationId, data);
