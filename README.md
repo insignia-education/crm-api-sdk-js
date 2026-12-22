@@ -318,6 +318,11 @@ try {
 
 ---
 
+## Pages and posts
+
+`site` writes an organization's pages, posts and landing pages, their categories and settings, and publishes them.
+`publicSite` is what a visitor reads, without a session. `adminSite` takes a page down.
+
 ## Running tests
 
 ```bash

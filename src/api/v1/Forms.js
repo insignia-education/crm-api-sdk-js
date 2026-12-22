@@ -1,6 +1,7 @@
 /**
  * Web forms. data: { name, title, intro, consent_text, fields: [{ type, label, key, required, options }], slug,
- * pipeline_id, stage_id, user_id, by_turns, enabled, success_message, redirect_url }.
+ * pipeline_id, stage_id, user_id, by_turns, enabled, success_message, redirect_url,
+ * allowed_sites }.
  */
 export default class Forms {
     #client;

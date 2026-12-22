@@ -110,6 +110,9 @@ import LeadSources from './LeadSources.js';
 import Forms from './Forms.js';
 import PublicForms from './PublicForms.js';
 import PublicWebchat from './PublicWebchat.js';
+import Site from './Site.js';
+import PublicSite from './PublicSite.js';
+import AdminSite from './AdminSite.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -234,5 +237,8 @@ export default class CrmApiV1 extends CrmApi {
         this.forms = new Forms(this);
         this.publicForms = new PublicForms(this);
         this.publicWebchat = new PublicWebchat(this);
+        this.site = new Site(this);
+        this.publicSite = new PublicSite(this);
+        this.adminSite = new AdminSite(this);
     }
 }
