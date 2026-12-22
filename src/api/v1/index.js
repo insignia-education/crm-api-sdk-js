@@ -90,6 +90,12 @@ import ImportSources from './ImportSources.js';
 import WorkSummary from './WorkSummary.js';
 import GuestOrders from './GuestOrders.js';
 import InternalRenders from './InternalRenders.js';
+import HelpCenter from './HelpCenter.js';
+import Tickets from './Tickets.js';
+import MyTickets from './MyTickets.js';
+import PublicHelp from './PublicHelp.js';
+import PublicContact from './PublicContact.js';
+import PublicTickets from './PublicTickets.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -194,5 +200,11 @@ export default class CrmApiV1 extends CrmApi {
         this.workSummary = new WorkSummary(this);
         this.guestOrders = new GuestOrders(this);
         this.internalRenders = new InternalRenders(this);
+        this.helpCenter = new HelpCenter(this);
+        this.tickets = new Tickets(this);
+        this.myTickets = new MyTickets(this);
+        this.publicHelp = new PublicHelp(this);
+        this.publicContact = new PublicContact(this);
+        this.publicTickets = new PublicTickets(this);
     }
 }
