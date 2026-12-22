@@ -127,11 +127,15 @@ describe('HTTP methods', () => {
         expect(options.body).toBeUndefined();
     });
 
-    test('JSON headers are always sent', async () => {
+    test('Accept is always sent, Content-Type only with a body', async () => {
         await client.get('/path');
-        const [, options] = global.fetch.mock.calls[0];
-        expect(options.headers.Accept).toBe('application/json');
-        expect(options.headers['Content-Type']).toBe('application/json');
+        await client.post('/path');
+        await client.del('/path');
+        await client.post('/path', { key: 'val' });
+
+        const sent = global.fetch.mock.calls.map(([, options]) => options.headers);
+        expect(sent.map((headers) => headers.Accept)).toEqual(Array(4).fill('application/json'));
+        expect(sent.map((headers) => headers['Content-Type'])).toEqual([undefined, undefined, undefined, 'application/json']);
     });
 
     test('credentials is always include', async () => {
@@ -285,5 +289,240 @@ describe('getCookie / setCookie', () => {
         await client.post('/auth/login', { email: 'admin@example.com', password: 'secret' });
 
         expect(client.getCookie('token')).toBe('abc123');
+    });
+});
+
+// ─── configure ────────────────────────────────────────────────────────────────
+
+const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+
+describe('configure', () => {
+    test('returns the client, and no argument changes nothing', async () => {
+        global.fetch = mockFetch();
+        const client = new CrmClient(BASE);
+
+        expect(client.configure()).toBe(client);
+        await client.get('/path');
+
+        const [, options] = global.fetch.mock.calls[0];
+        expect(options).toEqual({ method: 'GET', headers: { Accept: 'application/json' }, credentials: 'include' });
+    });
+
+    test('credentials applies to requests, uploads and downloads', async () => {
+        const fetch = jest.fn(async () => json({}));
+        const client = new CrmClient(BASE).configure({ credentials: 'same-origin', fetch });
+
+        await client.get('/path');
+        await client.upload('/path', new FormData());
+        await client.download('/path');
+
+        expect(fetch.mock.calls.map(([, options]) => options.credentials)).toEqual(Array(3).fill('same-origin'));
+    });
+
+    test('credentials omit neither sends nor stores cookies in Node', async () => {
+        const fetch = jest.fn(async () => new Response('{}', { headers: { 'Set-Cookie': 'other=1; Path=/' } }));
+        const client = new CrmClient(BASE).configure({ credentials: 'omit', fetch });
+        client.setCookie('token', 'abc123');
+
+        await client.get('/path');
+        await client.get('/path');
+
+        expect(fetch.mock.calls[1][1].headers.Cookie).toBeUndefined();
+        expect(client.getCookie('other')).toBeNull();
+    });
+
+    test('headers are sent with requests, uploads and downloads, and win over the defaults', async () => {
+        const fetch = jest.fn(async () => json({}));
+        const client = new CrmClient(BASE).configure({ fetch, headers: { 'X-Extra': 'one', Accept: 'text/plain' } });
+
+        await client.post('/path', { a: 1 });
+        await client.upload('/path', new FormData());
+        await client.download('/path');
+
+        for (const [, options] of fetch.mock.calls) {
+            expect(options.headers).toMatchObject({ 'X-Extra': 'one', Accept: 'text/plain' });
+        }
+    });
+
+    test('headers are replaced by a later call, and other options are kept', async () => {
+        const fetch = jest.fn(async () => json({}));
+        const client = new CrmClient(BASE).configure({ fetch, headers: { 'X-First': '1' }, credentials: 'omit' });
+
+        client.configure({ headers: { 'X-Second': '2' } });
+        await client.get('/path');
+
+        const [, options] = fetch.mock.calls[0];
+        expect(options.headers).toEqual({ Accept: 'application/json', 'X-Second': '2' });
+        expect(options.credentials).toBe('omit');
+    });
+
+    test('fetch replaces the global one and is called unbound', async () => {
+        global.fetch = jest.fn();
+        let receiver = null;
+        const client = new CrmClient(BASE).configure({
+            fetch: async function () { receiver = this; return json({ id: 1 }); },
+        });
+
+        await expect(client.get('/path')).resolves.toEqual({ id: 1 });
+        expect(receiver).toBeUndefined();
+        expect(global.fetch).not.toHaveBeenCalled();
+    });
+
+    test('fetch null goes back to the global one', async () => {
+        const fetch = jest.fn();
+        global.fetch = mockFetch();
+        const client = new CrmClient(BASE).configure({ fetch });
+
+        await client.configure({ fetch: null }).get('/path');
+
+        expect(fetch).not.toHaveBeenCalled();
+        expect(global.fetch).toHaveBeenCalledTimes(1);
+    });
+});
+
+// ─── errors ───────────────────────────────────────────────────────────────────
+
+describe('errors', () => {
+    const fail = (body, status = 422) => new CrmClient(BASE)
+        .configure({ fetch: async () => new Response(body, { status }) })
+        .get('/path')
+        .then(() => { throw new Error('should have failed'); }, (error) => error);
+
+    test.each([
+        ['validation', { errors: { error: 'Invalid.', errors: { email: ['Taken.', 'Too long.'], name: ['Required.'] } } },
+            'Invalid.', ['Taken.', 'Too long.', 'Required.']],
+        ['message inside errors', { errors: { error: 'Refused.' } }, 'Refused.', ['Refused.']],
+        ['top level message', { error: 'Refused.' }, 'Refused.', []],
+        ['field map only', { errors: { email: ['Taken.'], code: 3 } }, null, ['Taken.']],
+        ['errors as text', { errors: 'Unauthorized' }, null, []],
+        ['no details', { success: false }, null, []],
+    ])('%s', async (_name, body, serverMessage, reasons) => {
+        const error = await fail(JSON.stringify(body));
+
+        expect(error).toMatchObject({ message: 'HTTP 422', status: 422, data: body });
+        expect(error.serverMessage).toBe(serverMessage);
+        expect(error.reasons).toEqual(reasons);
+    });
+
+    test('empty body', async () => {
+        const error = await fail('', 500);
+        expect(error).toMatchObject({ status: 500, data: null, serverMessage: null, reasons: [] });
+    });
+
+    test('body that is not JSON', async () => {
+        const error = await fail('<html>Bad gateway</html>', 502);
+        expect(error).toMatchObject({ status: 502, serverMessage: null, reasons: [] });
+        expect(error.data).toBeUndefined();
+    });
+});
+
+// ─── onError ──────────────────────────────────────────────────────────────────
+
+describe('onError', () => {
+    const setup = (response) => {
+        const onError = jest.fn();
+        const client = new CrmClient(BASE).configure({ onError, fetch: async () => response() });
+        return { client, onError };
+    };
+    const unauthorized = () => json({ error: 'No session.' }, 401);
+
+    test.each([
+        ['get', (client) => client.get('/auth/user', { a: 1 }), '/auth/user'],
+        ['post', (client) => client.post('/things?x=1'), '/things'],
+        ['upload', (client) => client.upload('/files', new FormData()), '/files'],
+        ['download', (client) => client.download('/files/1'), '/files/1'],
+    ])('%s gets the error and the path without its query', async (_name, call, path) => {
+        const { client, onError } = setup(unauthorized);
+
+        const error = await call(client).catch((caught) => caught);
+
+        expect(error).toMatchObject({ status: 401, serverMessage: 'No session.' });
+        expect(onError.mock.calls).toEqual([[error, path]]);
+    });
+
+    test('is called when the request never gets an answer', async () => {
+        const failure = new TypeError('fetch failed');
+        const { client, onError } = setup(() => { throw failure; });
+
+        await expect(client.get('/path')).rejects.toBe(failure);
+        expect(onError).toHaveBeenCalledWith(failure, '/path');
+    });
+
+    test('is not called on success', async () => {
+        const { client, onError } = setup(() => json({}));
+        await client.get('/path');
+        expect(onError).not.toHaveBeenCalled();
+    });
+
+    test('a handler that throws does not replace the request error', async () => {
+        const { client, onError } = setup(unauthorized);
+        onError.mockImplementation(() => { throw new Error('handler'); });
+
+        await expect(client.get('/path')).rejects.toMatchObject({ status: 401 });
+    });
+
+    test('null removes the handler', async () => {
+        const { client, onError } = setup(unauthorized);
+
+        await expect(client.configure({ onError: null }).get('/path')).rejects.toMatchObject({ status: 401 });
+        expect(onError).not.toHaveBeenCalled();
+    });
+});
+
+// ─── empty answers, downloads, addresses ──────────────────────────────────────
+
+describe('empty answers', () => {
+    test.each([
+        ['200 with no body', () => new Response('', { status: 200 })],
+        ['204', () => new Response(null, { status: 204 })],
+        ['205', () => new Response(null, { status: 205 })],
+    ])('%s resolves to null', async (_name, response) => {
+        const client = new CrmClient(BASE).configure({ fetch: async () => response() });
+        await expect(client.get('/path')).resolves.toBeNull();
+        await expect(client.upload('/path', new FormData())).resolves.toBeNull();
+    });
+});
+
+describe('download', () => {
+    test('GETs the path and resolves to the file', async () => {
+        const fetch = jest.fn(async () => new Response('%PDF-1.7', { headers: { 'Content-Type': 'application/pdf' } }));
+        const client = new CrmClient(BASE).configure({ fetch });
+        client.setCookie('token', 'abc123');
+
+        const file = await client.download('/files/1');
+
+        expect(file.type).toBe('application/pdf');
+        await expect(file.text()).resolves.toBe('%PDF-1.7');
+        const [url, options] = fetch.mock.calls[0];
+        expect(url).toBe(`${BASE}/files/1`);
+        expect(options).toEqual({
+            method: 'GET',
+            headers: { Accept: 'application/json', Cookie: 'token=abc123' },
+            credentials: 'include',
+        });
+    });
+
+    test('a JSON file is returned as it is', async () => {
+        const client = new CrmClient(BASE).configure({ fetch: async () => json({ success: true, response: 1 }) });
+        const file = await client.download('/export');
+        await expect(file.text()).resolves.toBe('{"success":true,"response":1}');
+    });
+
+    test('rejects with the API details', async () => {
+        const client = new CrmClient(BASE).configure({ fetch: async () => json({ errors: { error: 'Not found.' } }, 404) });
+        await expect(client.download('/files/1')).rejects.toMatchObject({ status: 404, serverMessage: 'Not found.' });
+    });
+});
+
+describe('url', () => {
+    const client = new CrmClient(BASE);
+
+    test.each([
+        ['no params', ['/path'], `${BASE}/path`],
+        ['params, dropping null and undefined', ['/path', { a: 'x y', b: null, c: undefined, d: 0 }], `${BASE}/path?a=x+y&d=0`],
+        ['a path that has a query', ['/path?a=1', { b: 2 }], `${BASE}/path?a=1&b=2`],
+        ['params with nothing to send', ['/path', { a: null }], `${BASE}/path`],
+    ])('%s', (_name, args, expected) => {
+        expect(client.url(...args)).toBe(expected);
     });
 });

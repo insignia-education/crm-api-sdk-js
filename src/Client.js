@@ -1,9 +1,29 @@
 export default class CrmClient {
     #baseUrl;
     #cookies = new Map();
+    #credentials = 'include';
+    #extraHeaders = {};
+    #fetch = null;
+    #onError = null;
 
     constructor(baseUrl) {
         this.#baseUrl = CrmClient._resolve(baseUrl);
+    }
+
+    /**
+     * Changes how requests are made. Only the options given are changed. Returns the client.
+     *
+     * - credentials: fetch credentials mode, 'include' by default. 'omit' also turns off the Node cookie replay.
+     * - headers: extra headers for every request. They win over the client's own.
+     * - fetch: used instead of the global fetch.
+     * - onError: called as onError(error, path) before a failed request rejects. null removes it.
+     */
+    configure({ credentials, headers, fetch, onError } = {}) {
+        if (credentials !== undefined) this.#credentials = credentials;
+        if (headers !== undefined) this.#extraHeaders = { ...headers };
+        if (fetch !== undefined) this.#fetch = fetch;
+        if (onError !== undefined) this.#onError = onError;
+        return this;
     }
 
     /** For building direct links (e.g. a file-download endpoint meant for <a href>/window.open, not a JSON fetch). */
@@ -34,22 +54,22 @@ export default class CrmClient {
         return baseUrl;
     }
 
-    #headers() {
-        const headers = {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json',
-        };
+    #headers(hasJsonBody = false) {
+        const headers = { 'Accept': 'application/json' };
+
+        // Only with a body: on a GET it would make the browser send a preflight request first.
+        if (hasJsonBody) headers['Content-Type'] = 'application/json';
 
         if (this.#baseUrl.includes('ngrok')) headers['ngrok-skip-browser-warning'] = 'true';
 
         const cookie = this.#cookieHeader();
         if (cookie) headers.Cookie = cookie;
 
-        return headers;
+        return { ...headers, ...this.#extraHeaders };
     }
 
     #cookieHeader() {
-        if (typeof window !== 'undefined' || this.#cookies.size === 0) return null;
+        if (typeof window !== 'undefined' || this.#credentials === 'omit' || this.#cookies.size === 0) return null;
 
         return Array.from(this.#cookies.entries())
             .map(([name, value]) => `${name}=${value}`)
@@ -57,7 +77,7 @@ export default class CrmClient {
     }
 
     #storeCookies(response) {
-        if (typeof window !== 'undefined') return;
+        if (typeof window !== 'undefined' || this.#credentials === 'omit') return;
 
         const headers = response.headers;
         const setCookies = typeof headers?.getSetCookie === 'function'
@@ -91,52 +111,85 @@ export default class CrmClient {
         }
     }
 
-    async #request(method, path, body = null) {
-        const options = { method, headers: this.#headers(), credentials: 'include' };
-        if (body !== null) options.body = JSON.stringify(body);
-        const response = await fetch(`${this.#baseUrl}${path}`, options);
-        this.#storeCookies(response);
-        if (!response.ok) {
-            const err = new Error(`HTTP ${response.status}`);
-            err.status = response.status;
-            try { err.data = await this.#parseResponse(response); } catch { /* body wasn't parseable — leave err.data unset */ }
-            throw err;
+    async #httpError(response) {
+        const error = new Error(`HTTP ${response.status}`);
+        error.status = response.status;
+
+        let body = null;
+        try {
+            body = await this.#parseResponse(response);
+            error.data = body;
+        } catch { /* body wasn't parseable — leave error.data unset */ }
+
+        // The API's own explanation and, for invalid input, what to fix field by field.
+        error.serverMessage = body?.errors?.error ?? body?.error ?? null;
+        const reasons = body?.errors?.errors ?? body?.errors ?? null;
+        error.reasons = reasons && typeof reasons === 'object'
+            ? Object.values(reasons).flat().filter((reason) => typeof reason === 'string')
+            : [];
+
+        return error;
+    }
+
+    async #send(path, options, read) {
+        try {
+            // Called unbound: the browser's fetch refuses to run as a method of another object.
+            const send = this.#fetch ?? fetch;
+            const response = await send(`${this.#baseUrl}${path}`, { ...options, credentials: this.#credentials });
+            this.#storeCookies(response);
+            if (!response.ok) throw await this.#httpError(response);
+            return await read(response);
+        } catch (error) {
+            try {
+                this.#onError?.(error, path.split('?')[0]);
+            } catch { /* the caller gets the request's error, not the handler's */ }
+            throw error;
         }
+    }
+
+    async #unwrap(response) {
         const data = await this.#parseResponse(response);
         return data?.success ? data.response : data;
+    }
+
+    async #request(method, path, body = null) {
+        const options = { method, headers: this.#headers(body !== null) };
+        if (body !== null) options.body = JSON.stringify(body);
+        return this.#send(path, options, (response) => this.#unwrap(response));
+    }
+
+    #withQuery(path, params) {
+        if (!params || typeof params !== 'object') return path;
+
+        const qs = new URLSearchParams(
+            Object.entries(params).filter(([, v]) => v !== undefined && v !== null)
+        ).toString();
+        return qs ? `${path}${path.includes('?') ? '&' : '?'}${qs}` : path;
+    }
+
+    /** The full address of `path` on the API, for links and anything else that is not a call through this client. */
+    url(path, params = null) {
+        return `${this.#baseUrl}${this.#withQuery(path, params)}`;
+    }
+
+    /** Resolves to the file at `path` as a Blob. Fails like any other request. */
+    async download(path) {
+        return this.#send(path, { method: 'GET', headers: this.#headers() }, (response) => response.blob());
     }
 
     async upload(path, formData) {
-        const headers = { 'Accept': 'application/json' };
-        if (this.#baseUrl.includes('ngrok')) headers['ngrok-skip-browser-warning'] = 'true';
-        const cookie = this.#cookieHeader();
-        if (cookie) headers.Cookie = cookie;
         // POST, not PUT: PHP only parses multipart/form-data bodies into $_FILES for
         // POST requests — a PUT with the exact same body leaves $_FILES empty and the
         // raw body unread, so `$request->file(...)` is always null server-side.
-        const response = await fetch(`${this.#baseUrl}${path}`, {
-            method: 'POST', headers, credentials: 'include', body: formData,
-        });
-        this.#storeCookies(response);
-        if (!response.ok) {
-            const err = new Error(`HTTP ${response.status}`);
-            err.status = response.status;
-            try { err.data = await this.#parseResponse(response); } catch { /* body wasn't parseable — leave err.data unset */ }
-            throw err;
-        }
-        const data = await this.#parseResponse(response);
-        return data?.success ? data.response : data;
+        // No Content-Type: fetch sets it, with the multipart boundary.
+        return this.#send(
+            path,
+            { method: 'POST', headers: this.#headers(), body: formData },
+            (response) => this.#unwrap(response),
+        );
     }
 
-    get(path, params = null) {
-        if (params && typeof params === 'object') {
-            const qs = new URLSearchParams(
-                Object.entries(params).filter(([, v]) => v !== undefined && v !== null)
-            ).toString();
-            if (qs) path += (path.includes('?') ? '&' : '?') + qs;
-        }
-        return this.#request('GET', path);
-    }
+    get(path, params = null)  { return this.#request('GET', this.#withQuery(path, params)); }
     post(path, body = null) { return this.#request('POST',   path, body); }
     put(path, body = null)  { return this.#request('PUT',    path, body); }
     patch(path, body = null){ return this.#request('PATCH',  path, body); }

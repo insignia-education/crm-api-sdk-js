@@ -2,6 +2,8 @@
 
 JavaScript SDK for the Insignia Education CRM API.
 
+Requires Node 20 or later when used outside the browser.
+
 ## Installation
 
 ```bash
@@ -102,17 +104,54 @@ land here in the same task their matching `crm-api` route goes live (see `AGENTS
 
 ---
 
+## Request options
+
+`configure()` changes how a client makes its requests and returns the client. Only the options
+given are changed.
+
+```js
+const api = new CrmApiV1('https://your-instance.com').configure({
+    credentials: 'omit',              // default 'include'; 'omit' sends and stores no cookies
+    headers: { 'X-Name': 'value' },   // added to every request, winning over the client's own
+    fetch: customFetch,               // used instead of the global fetch
+    onError: (error, path) => {       // called before a failed request rejects
+        // A 401 from /auth/ can just be a wrong password, not an ended session.
+        if (error.status === 401 && !path.startsWith('/auth/')) signOut();
+    },
+});
+```
+
+`path` is relative to `/api/v1` and has no query string. `onError` is also called when the request
+never gets an answer, where `error.status` is undefined.
+
+---
+
+## Files and addresses
+
+Both take a path relative to `/api/v1`, starting with `/`.
+
+```js
+const blob = await api.download('/path/to/file');          // the file, as a Blob
+const address = api.url('/path/to/page', { page: 2 });     // the full URL, nothing is requested
+```
+
+---
+
 ## Error handling
 
-All methods return promises and throw on any non-2xx response, with `status` (HTTP code) and
-`data` (the raw API error body) attached:
+All methods return promises and throw on any non-2xx response, with these attached:
+
+- `status`: the HTTP code.
+- `data`: the raw API error body.
+- `serverMessage`: the API's own message, or `null`.
+- `reasons`: what to fix, field by field, as a list of strings (empty when there are none).
 
 ```js
 try {
     const user = await api.auth.user();
     console.log(user);
 } catch (err) {
-    console.error(err.status, err.data);
+    console.error(err.status, err.serverMessage, err.reasons);
 }
 ```
 
@@ -121,7 +160,8 @@ try {
 ## Running tests
 
 ```bash
-npm test
+npm run test:unit   # no backend needed
+npm test            # also the integration tests, which need a running API
 ```
 
 ## License

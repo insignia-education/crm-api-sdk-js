@@ -1,6 +1,6 @@
 NVM_SH := $(HOME)/.nvm/nvm.sh
 NVM := . $(NVM_SH) &&
-NODE_VERSION := $(shell node -p "require('./package.json').engines.node.replace('>=', '')")
+NODE_VERSION := $(shell cat .nvmrc)
 
 install:
 	@$(NVM) nvm install $(NODE_VERSION)

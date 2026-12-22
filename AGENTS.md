@@ -93,8 +93,9 @@ await api.auth.user();
 ## Auth — httpOnly cookie, mirrors `api-sdk-js`
 
 `crm-api` issues its JWT (`tymon/jwt-auth`) as an httpOnly `token` cookie via `Set-Cookie` — never
-in the response body. Every `Client` request goes out with `credentials: 'include'`, so in the
-browser the cookie is attached/read automatically and is never visible to JS. In Node (no native
+in the response body. `Client` requests go out with `credentials: 'include'` unless
+`configure({ credentials })` says otherwise, so in the browser the cookie is attached/read
+automatically and is never visible to JS. In Node (no native
 cookie jar on `fetch`), `Client` captures `Set-Cookie` into an in-memory map and replays it as a
 `Cookie:` header on later requests from the same instance — this is automatic, not something a
 caller has to wire up. `getCookie(name)`/`setCookie(name, value)` exist only for persisting or
@@ -141,7 +142,8 @@ The SDK is language-neutral — it must never contain human-readable strings.
 
 - Do not include hardcoded error messages or labels in SDK source.
 - Error objects thrown by the SDK must expose a machine-readable `status` (HTTP code) and `data`
-  (raw API body). The consuming app handles translation.
+  (raw API body), plus `serverMessage` and `reasons` read from that body. The consuming app handles
+  translation.
 - Do not add locale/language logic to the SDK — that belongs to the frontend.
 
 ## API ↔ SDK sync rule
