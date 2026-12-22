@@ -124,6 +124,7 @@ await api.conversations.sendMessage(organizationId, conversationId, { message: '
 
 // Contacts, and what the organization records about them
 await api.contacts.list(organizationId, { search: 'ann' });
+await api.contacts.duplicates(organizationId); // also merge, merges, undoMerge
 await api.tags.list(organizationId);
 await api.quickResponses.list(organizationId);
 await api.extraFields.list(organizationId);

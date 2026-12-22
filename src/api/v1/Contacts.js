@@ -22,4 +22,12 @@ export default class Contacts {
     tags(organizationId, customerId)           { return this.#client.get(`/organizations/${organizationId}/customers/${customerId}/tags`); }
     addTag(organizationId, customerId, data)   { return this.#client.put(`/organizations/${organizationId}/customers/${customerId}/tags`, data); }
     removeTag(organizationId, customerId, tagId) { return this.#client.del(`/organizations/${organizationId}/customers/${customerId}/tags/${tagId}`); }
+
+    /** A page of phones and emails that contacts share: { type, value, customers }. params: { page, per_page }. */
+    duplicates(organizationId, params)     { return this.#client.get(`/organizations/${organizationId}/customers/duplicates`, params); }
+    /** data: { from_customer_id, into_customer_id }; the first is folded into the second. */
+    merge(organizationId, data)            { return this.#client.post(`/organizations/${organizationId}/customers/merge`, data); }
+    /** The merges that can still be undone. */
+    merges(organizationId)                 { return this.#client.get(`/organizations/${organizationId}/customers/merges`); }
+    undoMerge(organizationId, mergeId)     { return this.#client.post(`/organizations/${organizationId}/customers/merges/${mergeId}/undo`); }
 }
