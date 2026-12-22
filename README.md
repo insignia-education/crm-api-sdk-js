@@ -147,6 +147,11 @@ await api.leads.list(organizationId, { status: 'open' });
 await api.leads.move(organizationId, leadId, { stage_id: stageId });
 // Also: lostReasons, leads.channels and leads.setChannels
 
+// Tasks
+await api.tasks.create(organizationId, { title: 'Call back', due_at: '2027-01-05T10:00' });
+await api.tasks.complete(organizationId, taskId, { result: 'Done' });
+// Also: tasks.list, get, edit, delete, reopen and the task types
+
 // Companies and their contacts
 await api.companies.list(organizationId, { search: 'acme' });
 await api.companies.setCustomer(organizationId, companyId, customerId, { position: 'Buyer', is_main: true });
