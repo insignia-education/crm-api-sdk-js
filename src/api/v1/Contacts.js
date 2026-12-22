@@ -27,6 +27,9 @@ export default class Contacts {
     addTag(organizationId, customerId, data)   { return this.#client.put(`/organizations/${organizationId}/customers/${customerId}/tags`, data); }
     removeTag(organizationId, customerId, tagId) { return this.#client.del(`/organizations/${organizationId}/customers/${customerId}/tags/${tagId}`); }
 
+    /** Undoes the latest connection of the organization's chats to or from the contact. Resolves to { customer_id }. */
+    undoConnect(organizationId, customerId) { return this.#client.post(`/organizations/${organizationId}/customers/${customerId}/connect/undo`); }
+
     /** A page of phones and emails that contacts share: { type, value, customers }. params: { page, per_page }. */
     duplicates(organizationId, params)     { return this.#client.get(`/organizations/${organizationId}/customers/duplicates`, params); }
     /** data: { from_customer_id, into_customer_id }; the first is folded into the second. */

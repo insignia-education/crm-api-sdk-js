@@ -105,6 +105,12 @@ await api.auth.webauthnLogin({ credential }); // the browser's answer to those o
 await api.auth.registerCustomerCheck({ organization_id: 1, customer_id: 2, code: 'ABC123' });
 await api.auth.registerCustomer(data);       // also loginCustomer(data), registerCustomerGoogle(data)
 
+// Connecting a signed-in account to a chat contact: send the code from that chat, then ask how it stands
+const request = await api.auth.connectCustomer({ organization_id: 1, customer_id: 2, code: 'link-code' });
+await api.auth.connectCustomerStatus(request.id); // { status: 'pending' }
+await api.customerAuth.undoConnect({ token: 'from-the-undo-link' });
+await api.contacts.undoConnect(1, 2);             // the same, by the organization's staff
+
 // Sign-in with an emailed link
 await api.customerAuth.requestLoginLink({ email: 'user@example.com' });
 await api.customerAuth.consumeLoginLink({ token: 'emailed-token' });
