@@ -115,8 +115,29 @@ await api.customerAuth.consumeLoginLink({ token: 'emailed-token' });
 ## Resources
 
 Besides `auth` and `customerAuth`: `users`, `twoFactor`, `webauthn` (passkey management),
-`portal.acceptOrganizationConsent()` and `broadcasting.auth()` for private live-update channels. New
-methods land here in the same task their matching `crm-api` route goes live (see `AGENTS.md`).
+`organizations` (mine, search) and `broadcasting.auth()` for private live-update channels.
+
+```js
+// Chats
+await api.conversations.mine(organizationId, { page: 1 });
+await api.conversations.sendMessage(organizationId, conversationId, { message: 'Hello' }); // or a FormData
+
+// Contacts, and what the organization records about them
+await api.contacts.list(organizationId, { search: 'ann' });
+await api.tags.list(organizationId);
+await api.quickResponses.list(organizationId);
+await api.extraFields.list(organizationId);
+await api.customers.setExtraField(customerId, fieldId, { value: 'answer' });
+
+// Files
+await api.files.upload(formData);
+await api.files.list({ organization_id: organizationId, directory: '/' });
+
+// The signed-in customer's own area
+await api.portal.extraFields();
+```
+
+New methods land here in the same task their matching `crm-api` route goes live (see `AGENTS.md`).
 
 ---
 
