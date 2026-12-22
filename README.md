@@ -179,6 +179,12 @@ await api.optOuts.create(organizationId, { customer_id: customerId, channel: 'al
 await api.messagingSettings.save(organizationId, { quiet_start: '20:00', quiet_end: '08:00' });
 // Also: automations.list, edit, delete, runs; optOuts.list, delete, tagged, convertTagged; messagingSettings.get
 
+// Push notifications of the signed-in person
+const { public_key } = await api.myNotifications.subscriptions(); // null where push is not set up
+await api.myNotifications.subscribe({ ...subscription.toJSON(), device: 'Android phone' });
+await api.myNotifications.saveSettings({ events: { ticket: false }, quiet_hours: { from: '22:00', to: '07:00', timezone: 'America/Montevideo' } });
+// Also: myNotifications.unsubscribe(endpoint), settings
+
 // Staff notes
 await api.notes.create(organizationId, { text: 'Prefers mornings', customer_id: customerId });
 // Also: notes.list, edit, delete, pin and unpin
