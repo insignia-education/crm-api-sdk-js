@@ -70,6 +70,11 @@ import JobQuizzes from './JobQuizzes.js';
 import HiringDocuments from './HiringDocuments.js';
 import CandidateDocuments from './CandidateDocuments.js';
 import Languages from './Languages.js';
+import Compositions from './Compositions.js';
+import Avatars from './Avatars.js';
+import Prompts from './Prompts.js';
+import Heygen from './Heygen.js';
+import Replicate from './Replicate.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -154,5 +159,10 @@ export default class CrmApiV1 extends CrmApi {
         this.hiringDocuments = new HiringDocuments(this);
         this.candidateDocuments = new CandidateDocuments(this);
         this.languages = new Languages(this);
+        this.compositions = new Compositions(this);
+        this.avatars = new Avatars(this);
+        this.prompts = new Prompts(this);
+        this.heygen = new Heygen(this);
+        this.replicate = new Replicate(this);
     }
 }
