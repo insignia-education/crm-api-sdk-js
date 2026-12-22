@@ -13,4 +13,8 @@ export default class Auth {
     refresh()               { return this.#client.post('/auth/refresh'); }
     logout()                { return this.#client.post('/auth/logout'); }
     user()                  { return this.#client.get('/auth/user'); }
+    /** Emails a code to the signed-in user. Resolves to { already_verified }, true when none was needed. */
+    requestEmailCode()      { return this.#client.post('/auth/email/code'); }
+    /** Confirms the signed-in user's email with { code }. The session cookie is replaced. */
+    confirmEmailCode(data)  { return this.#client.post('/auth/email/code/confirm', data); }
 }

@@ -85,6 +85,10 @@ await api.auth.refresh();
 // Get authenticated user
 await api.auth.user();
 
+// Email a code to the signed-in user, then confirm it
+await api.auth.requestEmailCode(); // { already_verified: false }
+await api.auth.confirmEmailCode({ code: '123456' });
+
 // Logout — clears the session cookie server-side
 await api.auth.logout();
 ```
