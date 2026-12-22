@@ -133,6 +133,13 @@ await api.customers.setExtraField(customerId, fieldId, { value: 'answer' });
 await api.files.upload(formData);
 await api.files.list({ organization_id: organizationId, directory: '/' });
 
+// Settings of an organization
+await api.organizations.edit(organizationId, { name: 'Acme' });
+await api.members.list(organizationId);
+await api.webhooks.create(organizationId, { url: 'https://example.com/hook', events: ['message.received'] });
+// Also: domains, brandKit, organizationAddresses, countries, entities, reports, aiKeys, assistants,
+// automations, emailAccounts, telegramBots, telegramGroups
+
 // The signed-in customer's own area
 await api.portal.extraFields();
 ```

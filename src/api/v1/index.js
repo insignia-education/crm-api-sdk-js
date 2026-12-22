@@ -14,6 +14,20 @@ import Portal from './Portal.js';
 import TwoFactor from './TwoFactor.js';
 import Users from './Users.js';
 import Webauthn from './Webauthn.js';
+import Members from './Members.js';
+import Domains from './Domains.js';
+import BrandKit from './BrandKit.js';
+import OrganizationAddresses from './OrganizationAddresses.js';
+import Countries from './Countries.js';
+import Entities from './Entities.js';
+import Reports from './Reports.js';
+import AiKeys from './AiKeys.js';
+import Assistants from './Assistants.js';
+import Automations from './Automations.js';
+import Webhooks from './Webhooks.js';
+import EmailAccounts from './EmailAccounts.js';
+import TelegramBots from './TelegramBots.js';
+import TelegramGroups from './TelegramGroups.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -42,5 +56,19 @@ export default class CrmApiV1 extends CrmApi {
         this.organizations = new Organizations(this);
         this.quickResponses = new QuickResponses(this);
         this.tags = new Tags(this);
+        this.members = new Members(this);
+        this.domains = new Domains(this);
+        this.brandKit = new BrandKit(this);
+        this.organizationAddresses = new OrganizationAddresses(this);
+        this.countries = new Countries(this);
+        this.entities = new Entities(this);
+        this.reports = new Reports(this);
+        this.aiKeys = new AiKeys(this);
+        this.assistants = new Assistants(this);
+        this.automations = new Automations(this);
+        this.webhooks = new Webhooks(this);
+        this.emailAccounts = new EmailAccounts(this);
+        this.telegramBots = new TelegramBots(this);
+        this.telegramGroups = new TelegramGroups(this);
     }
 }

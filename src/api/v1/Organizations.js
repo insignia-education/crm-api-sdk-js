@@ -1,4 +1,4 @@
-/** Organizations of the signed-in user. */
+/** Organizations of the signed-in user, and the settings of one. */
 export default class Organizations {
     #client;
     constructor(client) { this.#client = client; }
@@ -6,4 +6,12 @@ export default class Organizations {
     mine(params)                    { return this.#client.get('/organizations/mine', params); }
     /** Users and customers of the organization matching { q }. */
     search(organizationId, params)  { return this.#client.get(`/organizations/${organizationId}/search`, params); }
+    list(params)                    { return this.#client.get('/organizations', params); }
+    get(organizationId)             { return this.#client.get(`/organizations/${organizationId}`); }
+    create(data)                    { return this.#client.put('/organizations', data); }
+    edit(organizationId, data)      { return this.#client.patch(`/organizations/${organizationId}`, data); }
+    storage(organizationId)         { return this.#client.get(`/organizations/${organizationId}/storage`); }
+    /** Usage of conversations, messages and storage, and how the organization is warned about it. */
+    billingAlerts(organizationId)         { return this.#client.get(`/organizations/${organizationId}/billing-alerts`); }
+    setBillingAlerts(organizationId, data) { return this.#client.put(`/organizations/${organizationId}/billing-alerts`, data); }
 }
