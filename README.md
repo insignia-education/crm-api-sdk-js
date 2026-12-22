@@ -166,6 +166,11 @@ await api.organizationMarketplace.orders(organizationId);
 await api.billing.createStripeCheckout(organizationId, data);
 const photo = await api.download(api.driver.documentPath(documentId), { cache: 'no-store' });
 // Also: pricing, employeePaymentMethods, deliveries, myAddresses, staffDrivers, staffPay
+
+// Jobs and hiring
+await api.jobs.list({ q: 'developer' });
+await api.organizationJobs.applications(organizationId, jobId);
+// Also: jobOffers, interviewQuizzes, jobQuizzes, hiringDocuments, candidateDocuments, languages
 ```
 
 New methods land here in the same task their matching `crm-api` route goes live (see `AGENTS.md`).

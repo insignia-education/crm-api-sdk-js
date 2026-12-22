@@ -62,6 +62,14 @@ import Driver from './Driver.js';
 import MyAddresses from './MyAddresses.js';
 import StaffDrivers from './StaffDrivers.js';
 import StaffPay from './StaffPay.js';
+import Jobs from './Jobs.js';
+import OrganizationJobs from './OrganizationJobs.js';
+import JobOffers from './JobOffers.js';
+import InterviewQuizzes from './InterviewQuizzes.js';
+import JobQuizzes from './JobQuizzes.js';
+import HiringDocuments from './HiringDocuments.js';
+import CandidateDocuments from './CandidateDocuments.js';
+import Languages from './Languages.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -138,5 +146,13 @@ export default class CrmApiV1 extends CrmApi {
         this.myAddresses = new MyAddresses(this);
         this.staffDrivers = new StaffDrivers(this);
         this.staffPay = new StaffPay(this);
+        this.jobs = new Jobs(this);
+        this.organizationJobs = new OrganizationJobs(this);
+        this.jobOffers = new JobOffers(this);
+        this.interviewQuizzes = new InterviewQuizzes(this);
+        this.jobQuizzes = new JobQuizzes(this);
+        this.hiringDocuments = new HiringDocuments(this);
+        this.candidateDocuments = new CandidateDocuments(this);
+        this.languages = new Languages(this);
     }
 }

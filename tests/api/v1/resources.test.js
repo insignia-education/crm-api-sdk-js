@@ -518,6 +518,49 @@ test.each([
     ['staffPay.editShift', [2, data], 'PATCH', '/staff/pay/shifts/2', data],
     ['staffPay.deliveryFees', [], 'GET', '/staff/delivery-fees'],
     ['staffPay.addDeliveryFee', [data], 'POST', '/staff/delivery-fees', data],
+    ['jobs.list', [{ q: 'a' }], 'GET', '/jobs?q=a'],
+    ['jobs.get', [2], 'GET', '/jobs/2'],
+    ['jobs.getByOrganization', ['acme', 'dev'], 'GET', '/organizations/public/acme/jobs/dev'],
+    ['jobs.apply', [2, data], 'POST', '/jobs/2/apply', data],
+    ['jobs.myApplication', [2], 'GET', '/jobs/2/application'],
+    ['jobs.myApplications', [], 'GET', '/me/applications'],
+    ['jobs.withdrawApplication', [2], 'POST', '/me/applications/2/withdraw'],
+    ['organizationJobs.list', [1], 'GET', '/organizations/1/jobs'],
+    ['organizationJobs.create', [1, data], 'PUT', '/organizations/1/jobs', data],
+    ['organizationJobs.edit', [1, 2, data], 'PATCH', '/organizations/1/jobs/2', data],
+    ['organizationJobs.publish', [1, 2], 'POST', '/organizations/1/jobs/2/publish'],
+    ['organizationJobs.close', [1, 2], 'POST', '/organizations/1/jobs/2/close'],
+    ['organizationJobs.delete', [1, 2], 'DELETE', '/organizations/1/jobs/2'],
+    ['organizationJobs.setPaymentMethods', [1, 2, data], 'PUT', '/organizations/1/jobs/2/payment-methods', data],
+    ['organizationJobs.applications', [1, 2], 'GET', '/organizations/1/jobs/2/applications'],
+    ['organizationJobs.setApplicationStatus', [1, 2, 3, data], 'PATCH', '/organizations/1/jobs/2/applications/3', data],
+    ['organizationJobs.scheduleRound', [1, 2, 3, data], 'POST', '/organizations/1/jobs/2/applications/3/rounds', data],
+    ['organizationJobs.editRound', [1, 2, 3, 4, data], 'PATCH', '/organizations/1/jobs/2/applications/3/rounds/4', data],
+    ['organizationJobs.reject', [1, 2, 3, data], 'POST', '/organizations/1/jobs/2/applications/3/reject', data],
+    ['organizationJobs.createOffer', [1, 2, 3, data], 'PUT', '/organizations/1/jobs/2/applications/3/offer', data],
+    ['organizationJobs.withdrawOffer', [1, 2, 3, 4], 'POST', '/organizations/1/jobs/2/applications/3/offers/4/withdraw'],
+    ['organizationJobs.offerDocument', [1, 2, 3, 4, 5], 'GET', '/organizations/1/jobs/2/applications/3/offers/4/documents/5'],
+    ['jobOffers.respond', [2, 'accept', data], 'POST', '/me/offers/2/accept', data],
+    ['jobOffers.document', [2, 3], 'GET', '/me/offers/2/documents/3'],
+    ['interviewQuizzes.list', [1], 'GET', '/organizations/1/interview-quizzes'],
+    ['interviewQuizzes.create', [1, data], 'PUT', '/organizations/1/interview-quizzes', data],
+    ['interviewQuizzes.edit', [1, 2, data], 'PATCH', '/organizations/1/interview-quizzes/2', data],
+    ['interviewQuizzes.delete', [1, 2], 'DELETE', '/organizations/1/interview-quizzes/2'],
+    ['jobQuizzes.list', [2], 'GET', '/jobs/2/quizzes'],
+    ['jobQuizzes.get', [2, 3], 'GET', '/jobs/2/quizzes/3'],
+    ['jobQuizzes.start', [2, 3], 'POST', '/jobs/2/quizzes/3/start'],
+    ['jobQuizzes.reportFocusLost', [2, 3], 'POST', '/jobs/2/quizzes/3/focus-lost'],
+    ['jobQuizzes.submit', [2, 3, data], 'POST', '/jobs/2/quizzes/3/submit', data],
+    ['hiringDocuments.types', [], 'GET', '/hiring-document-types'],
+    ['hiringDocuments.variables', [], 'GET', '/hiring-document-variables'],
+    ['hiringDocuments.list', [1], 'GET', '/organizations/1/hiring-documents'],
+    ['hiringDocuments.create', [1, data], 'PUT', '/organizations/1/hiring-documents', data],
+    ['hiringDocuments.edit', [1, 2, data], 'PATCH', '/organizations/1/hiring-documents/2', data],
+    ['hiringDocuments.delete', [1, 2], 'DELETE', '/organizations/1/hiring-documents/2'],
+    ['hiringDocuments.preview', [1, data], 'POST', '/organizations/1/hiring-documents/preview', data],
+    ['candidateDocuments.list', [{ customer_document_type_id: 2 }], 'GET', '/me/documents?customer_document_type_id=2'],
+    ['candidateDocuments.delete', [2], 'DELETE', '/me/documents/2'],
+    ['languages.list', [], 'GET', '/languages'],
 // The default matters: without it Jest hands rows with no body its done callback in that place.
 ])('%s', async (name, args, method, path, body = undefined) => {
     const fetch = jest.fn(async () => new Response('{"success":true,"response":{"id":1}}'));
@@ -542,6 +585,8 @@ test.each([
     ['marketplace.uploadOrderProof', [2], '/me/marketplace-orders/2/proof'],
     ['driver.uploadDocument', [], '/me/driver/documents'],
     ['driver.completeDelivery', [2], '/me/driver/deliveries/2/delivered'],
+    ['jobQuizzes.uploadFile', [2, 3], '/jobs/2/quizzes/3/files'],
+    ['candidateDocuments.upload', [], '/me/documents'],
 ])('%s sends a FormData as it is', async (name, args, path) => {
     const fetch = jest.fn(async () => new Response('{"success":true,"response":{"id":1}}'));
     const api = new CrmApiV1(BASE).configure({ fetch });
@@ -576,4 +621,13 @@ test('download passes the cache mode on when it is given', async () => {
 
     expect(fetch.mock.calls[0][1].cache).toBe('no-store');
     expect(fetch.mock.calls[1][1]).not.toHaveProperty('cache');
+});
+
+test.each([
+    ['jobOffers.documentPdfUrl', [2, 3], '/me/offers/2/documents/3/pdf'],
+    ['organizationJobs.offerDocumentPdfUrl', [1, 2, 3, 4, 5], '/organizations/1/jobs/2/applications/3/offers/4/documents/5/pdf'],
+])('%s is a full address', (name, args, path) => {
+    const [resource, call] = name.split('.');
+
+    expect(new CrmApiV1(BASE)[resource][call](...args)).toBe(`${BASE}/api/v1${path}`);
 });
