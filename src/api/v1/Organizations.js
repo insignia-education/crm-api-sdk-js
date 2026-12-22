@@ -4,7 +4,7 @@ export default class Organizations {
     constructor(client) { this.#client = client; }
 
     mine(params)                    { return this.#client.get('/organizations/mine', params); }
-    /** Users and customers of the organization matching { q }. */
+    /** { users, customers, leads, companies } of the organization matching { q }. */
     search(organizationId, params)  { return this.#client.get(`/organizations/${organizationId}/search`, params); }
     /** Whether { username } is free, or already belongs to { organization_id }. Resolves with { available }. */
     checkUsername(params)           { return this.#client.get('/organizations/check-username', params); }

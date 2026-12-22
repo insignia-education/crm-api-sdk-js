@@ -147,6 +147,12 @@ await api.leads.list(organizationId, { status: 'open' });
 await api.leads.move(organizationId, leadId, { stage_id: stageId });
 // Also: lostReasons, leads.channels and leads.setChannels
 
+// The board, changes to several leads at once, and what the member has waiting
+const board = await api.leads.board(organizationId, { pipeline_id: pipelineId });
+await api.leads.bulk(organizationId, { lead_ids: [1, 2], action: 'owner', user_id: userId });
+const summary = await api.workSummary.get(organizationId);
+// Also: workSummary.setDigest
+
 // History of a contact or a lead, a page at a time
 const page = await api.contacts.timeline(organizationId, customerId);
 await api.leads.timeline(organizationId, leadId, { cursor: page.next_cursor });

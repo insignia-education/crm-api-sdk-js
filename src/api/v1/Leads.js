@@ -5,10 +5,22 @@ export default class Leads {
 
     /**
      * A page of leads, newest first. params: { pipeline_id, stage_id, status, user_id (0: without owner), customer_id, company_id,
-     * created_from, created_to, closed_from, closed_to, page, per_page }.
+     * created_from, created_to, closed_from, closed_to, tag_id, source, overdue, search, sort: 'created' | 'activity',
+     * page, per_page }.
      */
     list(organizationId, params)         { return this.#client.get(`/organizations/${organizationId}/leads`, params); }
-    /** The lead with its history. */
+    /**
+     * A pipeline's board: { pipeline_id, stages: [{ stage, count, totals: [{ currency_id, currency, amount }], leads }] },
+     * each stage with its first leads by last activity. params: list's filters except stage_id, sort, page and per_page.
+     * Open leads unless a status is named; the default pipeline unless one is.
+     */
+    board(organizationId, params)        { return this.#client.get(`/organizations/${organizationId}/leads/board`, params); }
+    /**
+     * data: { lead_ids, action: 'owner' | 'move' | 'tag' | 'lost', user_id (null: no owner), stage_id, pipeline_id,
+     * tag_id, lost_reason_id }, at most 200 leads. Resolves to { done: [id], failed: [{ id, error }] }.
+     */
+    bulk(organizationId, data)           { return this.#client.post(`/organizations/${organizationId}/leads/bulk`, data); }
+    /** The lead with its history and the chat to link to. */
     get(organizationId, leadId)          { return this.#client.get(`/organizations/${organizationId}/leads/${leadId}`); }
     /** data: { customer_id, title, pipeline_id, stage_id, user_id, conversation_id, amount, currency_id, company_id }. */
     create(organizationId, data)         { return this.#client.put(`/organizations/${organizationId}/leads`, data); }
