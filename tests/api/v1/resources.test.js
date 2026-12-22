@@ -646,6 +646,10 @@ test.each([
     ['guestOrders.get', ['tok'], 'GET', '/marketplace/guest/orders/tok'],
     ['guestOrders.createPaypalOrder', ['tok'], 'POST', '/marketplace/guest/orders/tok/paypal/create'],
     ['guestOrders.capturePaypalOrder', ['tok'], 'POST', '/marketplace/guest/orders/tok/paypal/capture'],
+    ['internalRenders.claim', [], 'POST', '/internal/renders/claim'],
+    ['internalRenders.progress', [2, data], 'POST', '/internal/renders/2/progress', data],
+    ['internalRenders.complete', [2, data], 'POST', '/internal/renders/2/complete', data],
+    ['internalRenders.fail', [2, data], 'POST', '/internal/renders/2/fail', data],
     ['compositions.shared', ['tok'], 'GET', '/public/compositions/tok'],
     ['compositions.list', [1, { kind: 'video' }], 'GET', '/organizations/1/compositions?kind=video'],
     ['compositions.get', [1, 2], 'GET', '/organizations/1/compositions/2'],
@@ -717,6 +721,7 @@ test.each([
 
 test.each([
     ['files.upload', [], '/files/upload'],
+    ['internalRenders.complete', [2], '/internal/renders/2/complete'],
     ['guestOrders.uploadProof', ['tok'], '/marketplace/guest/orders/tok/proof'],
     ['conversations.sendMessage', [1, 2], '/organizations/1/conversations/2/messages'],
     ['whatsapp.uploadTemplateSample', [1, 2], '/organizations/1/whatsapp/2/template-samples'],

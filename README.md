@@ -219,6 +219,11 @@ const order = await api.guestOrders.checkout(data);
 await api.guestOrders.get(token);
 // Also: guestOrders.uploadProof, createPaypalOrder, capturePaypalOrder and organizations.publicProfile
 
+// The render worker: no user, only its own header
+const worker = new CrmApiV1(url).configure({ credentials: 'omit', headers: { 'X-Render-Secret': secret } });
+const job = await worker.internalRenders.claim();
+// Also: internalRenders.progress, complete and fail
+
 // Jobs and hiring
 await api.jobs.list({ q: 'developer' });
 await api.organizationJobs.applications(organizationId, jobId);
