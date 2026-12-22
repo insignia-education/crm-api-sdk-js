@@ -3,8 +3,12 @@ export default class Contacts {
     #client;
     constructor(client) { this.#client = client; }
 
-    /** params: { search, page, per_page }. */
-    list(organizationId, params)          { return this.#client.get(`/organizations/${organizationId}/customers`, params); }
+    /** params: { search, page, per_page, segment_id or rules }; rules are those of a segment (see Segments). */
+    list(organizationId, params) {
+        // An object cannot go in a query string: the API reads the rules as JSON.
+        const query = params?.rules && typeof params.rules !== 'string' ? { ...params, rules: JSON.stringify(params.rules) } : params;
+        return this.#client.get(`/organizations/${organizationId}/customers`, query);
+    }
     /** The contact with every way of reaching them. */
     full(organizationId, customerId)      { return this.#client.get(`/organizations/${organizationId}/customers/${customerId}/full`); }
     /** The organization's extra fields with this contact's answers. */

@@ -99,6 +99,8 @@ import PublicTickets from './PublicTickets.js';
 import Bookings from './Bookings.js';
 import MyBookings from './MyBookings.js';
 import PublicBooking from './PublicBooking.js';
+import Segments from './Segments.js';
+import ScoreRules from './ScoreRules.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -212,5 +214,7 @@ export default class CrmApiV1 extends CrmApi {
         this.bookings = new Bookings(this);
         this.myBookings = new MyBookings(this);
         this.publicBooking = new PublicBooking(this);
+        this.segments = new Segments(this);
+        this.scoreRules = new ScoreRules(this);
     }
 }

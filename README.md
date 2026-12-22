@@ -157,6 +157,15 @@ const summary = await api.workSummary.get(organizationId);
 const page = await api.contacts.timeline(organizationId, customerId);
 await api.leads.timeline(organizationId, leadId, { cursor: page.next_cursor });
 
+// Saved contact filters, and the points leads get
+const rules = { match: 'all', conditions: [{ field: 'tag', operator: 'has', value: tagId }] };
+const { count } = await api.segments.count(organizationId, { rules });
+const segment = await api.segments.create(organizationId, { name: 'Returning', rules });
+await api.contacts.list(organizationId, { segment_id: segment.id }); // or { rules }
+await api.scoreRules.create(organizationId, { name: 'Asks the price', event: 'message_received', conditions: { contains: 'price' }, points: 10 });
+await api.leads.list(organizationId, { sort: 'score', hot: 1 });
+// Also: segments.list, get, edit, delete and scoreRules.list, edit, delete
+
 // Staff notes
 await api.notes.create(organizationId, { text: 'Prefers mornings', customer_id: customerId });
 // Also: notes.list, edit, delete, pin and unpin

@@ -7,7 +7,7 @@ export default class Pipelines {
     list(organizationId)                     { return this.#client.get(`/organizations/${organizationId}/pipelines`); }
     /** data: { name, stages: [{ name, color, max_days }] }. Without stages the API's usual ones are used. */
     create(organizationId, data)             { return this.#client.put(`/organizations/${organizationId}/pipelines`, data); }
-    /** data: { name, position, is_default }. */
+    /** data: { name, position, is_default, hot_score (the score at which its leads are hot; null: off) }. */
     edit(organizationId, pipelineId, data)   { return this.#client.patch(`/organizations/${organizationId}/pipelines/${pipelineId}`, data); }
     delete(organizationId, pipelineId)       { return this.#client.del(`/organizations/${organizationId}/pipelines/${pipelineId}`); }
 
