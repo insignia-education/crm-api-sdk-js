@@ -22,9 +22,9 @@ export default class Leads {
     bulk(organizationId, data)           { return this.#client.post(`/organizations/${organizationId}/leads/bulk`, data); }
     /** The lead with its history, the chat to link to and score_entries, what its score is made of. */
     get(organizationId, leadId)          { return this.#client.get(`/organizations/${organizationId}/leads/${leadId}`); }
-    /** data: { customer_id, title, pipeline_id, stage_id, user_id, conversation_id, amount, currency_id, company_id }. */
+    /** data: { customer_id, title, pipeline_id, stage_id, user_id, conversation_id, amount, currency_id, company_id, expected_close_on (Y-m-d) }. */
     create(organizationId, data)         { return this.#client.put(`/organizations/${organizationId}/leads`, data); }
-    /** data: { title, user_id, conversation_id, amount, currency_id, company_id }. Stage and status have their own methods. */
+    /** data: { title, user_id, conversation_id, amount, currency_id, company_id, expected_close_on (null clears it) }. Stage and status have their own methods. */
     edit(organizationId, leadId, data)   { return this.#client.patch(`/organizations/${organizationId}/leads/${leadId}`, data); }
     delete(organizationId, leadId)       { return this.#client.del(`/organizations/${organizationId}/leads/${leadId}`); }
 

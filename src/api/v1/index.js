@@ -126,6 +126,10 @@ import VoiceAgents from './VoiceAgents.js';
 import CallConsents from './CallConsents.js';
 import WhatsappCalls from './WhatsappCalls.js';
 import Sms from './Sms.js';
+import EmailMarketing from './EmailMarketing.js';
+import SendingDomains from './SendingDomains.js';
+import EmailTemplates from './EmailTemplates.js';
+import EmailConsents from './EmailConsents.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -266,5 +270,9 @@ export default class CrmApiV1 extends CrmApi {
         this.callConsents = new CallConsents(this);
         this.whatsappCalls = new WhatsappCalls(this);
         this.sms = new Sms(this);
+        this.emailMarketing = new EmailMarketing(this);
+        this.sendingDomains = new SendingDomains(this);
+        this.emailTemplates = new EmailTemplates(this);
+        this.emailConsents = new EmailConsents(this);
     }
 }

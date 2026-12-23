@@ -343,6 +343,12 @@ agents. `calls` also places, transfers and ends calls and reads recordings and t
 agreed to be called; `whatsappCalls` is calling on WhatsApp numbers; `sms` opens text chats, whose messages are sent
 with `conversations`.
 
+## Sales forecast and email campaigns
+
+`reports.forecast` and `reports.forecastHistory` read the forecast, `reports.csv(id, 'forecast', ...)` downloads it,
+and `pipelines.stageProbabilities` suggests each stage's chance. `emailMarketing`, `sendingDomains`,
+`emailTemplates` and `emailConsents` set up campaigns, which are sent with `broadcasts` on channel `email`.
+
 ## Running tests
 
 ```bash

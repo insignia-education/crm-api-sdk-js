@@ -1,7 +1,10 @@
 /**
- * Messages to a whole segment. data: { name, channel: 'whatsapp' | 'telegram' | 'facebook' | 'instagram', account_id,
- * segment_id (none: everyone), content: { template, header, body, buttons, header_media_url } on WhatsApp or { text },
- * both with name_fallback, daily_limit }. A broadcast's status is draft, scheduled, sending, paused, done or cancelled.
+ * Messages to a whole segment. data: { name, channel: 'whatsapp' | 'telegram' | 'facebook' | 'instagram' | 'sms' |
+ * 'email', account_id (email: the id of a verified sending domain), segment_id (none: everyone), content:
+ * { template, header, body, buttons, header_media_url } on WhatsApp, { template_id, from_name, from_local, reply_to }
+ * by email or { text } elsewhere, each with name_fallback, daily_limit }. A broadcast's status is draft, scheduled,
+ * sending, paused, done or cancelled. By email, results also has sent, delivered, bounced, complained, clicked and
+ * unsubscribed, and answered is null.
  */
 export default class Broadcasts {
     #client;

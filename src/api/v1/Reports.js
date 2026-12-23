@@ -32,7 +32,15 @@ export default class Reports {
     /** Tasks done, done late and overdue, per member. */
     tasks(organizationId, params)        { return this.#client.get(`/organizations/${organizationId}/reports/tasks`, params); }
     /**
-     * A sales report as a CSV Blob. report: 'new-leads' | 'funnel' | 'sales' | 'response-time' | 'tasks';
+     * The open leads' amount times their stage's probability, by expected month, owner and currency. params:
+     * { pipeline_id, user_id (0: nobody), from, to (months, Y-m), month (Y-m or 'unforecast': narrows the list of
+     * leads only), page, per_page }. Resolves to { timezone, current_month, totals, months, unforecast, leads }.
+     */
+    forecast(organizationId, params)     { return this.#client.get(`/organizations/${organizationId}/reports/forecast`, params); }
+    /** Each month's forecast as it stood when the month began, next to what was won. params: { pipeline_id, user_id, months }. */
+    forecastHistory(organizationId, params) { return this.#client.get(`/organizations/${organizationId}/reports/forecast/history`, params); }
+    /**
+     * A sales report as a CSV Blob. report: 'new-leads' | 'funnel' | 'sales' | 'response-time' | 'tasks' | 'forecast';
      * params also takes lang: 'en' | 'es', the language of the file.
      */
     csv(organizationId, report, params)  { return this.#client.download(`/organizations/${organizationId}/reports/${report}`, { params: { ...params, format: 'csv' } }); }
