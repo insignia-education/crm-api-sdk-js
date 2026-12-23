@@ -1,0 +1,16 @@
+/**
+ * An organization's automations: when something happens ({ trigger, trigger_config, conditions }), do something
+ * (actions, or a flow of steps).
+ */
+export default class Automations {
+    #client;
+    constructor(client) { this.#client = client; }
+
+    list(organizationId)                     { return this.#client.get(`/organizations/${organizationId}/automations`); }
+    create(organizationId, data)             { return this.#client.post(`/organizations/${organizationId}/automations`, data); }
+    edit(organizationId, automationId, data) { return this.#client.put(`/organizations/${organizationId}/automations/${automationId}`, data); }
+    delete(organizationId, automationId)     { return this.#client.del(`/organizations/${organizationId}/automations/${automationId}`); }
+    runs(organizationId, automationId)       { return this.#client.get(`/organizations/${organizationId}/automations/${automationId}/runs`); }
+    /** What the automation would do with one lead, without doing it. data: { lead_id }. */
+    test(organizationId, automationId, data) { return this.#client.post(`/organizations/${organizationId}/automations/${automationId}/test`, data); }
+}

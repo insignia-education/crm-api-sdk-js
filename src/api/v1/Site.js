@@ -1,0 +1,40 @@
+/**
+ * Writing an organization's pages, posts and landing pages. Needs can_manage_pages. Translations are { es?, en? }, each
+ * { title, slug, excerpt, blocks, seo_title, seo_description, canonical_url, share_file_id }; a language sent as null is
+ * removed. What visitors read changes only when an entry is published.
+ */
+export default class Site {
+    #client;
+    constructor(client) { this.#client = client; }
+
+    #path(organizationId, rest) { return `/organizations/${organizationId}/site/${rest}`; }
+
+    /** A page of entries without their blocks. params: { type, status, category_id, search, page, per_page }. */
+    entries(organizationId, params)         { return this.#client.get(this.#path(organizationId, 'entries'), params); }
+    entry(organizationId, entryId)          { return this.#client.get(this.#path(organizationId, `entries/${entryId}`)); }
+    /** data: { type: 'page'|'post'|'landing', translations, parent_id, cover_file_id, noindex, show_in_menu, category_ids }. */
+    createEntry(organizationId, data)       { return this.#client.put(this.#path(organizationId, 'entries'), data); }
+    /** Changes the draft. With data.version, answers 409 when someone else saved since it was read. */
+    editEntry(organizationId, entryId, data) { return this.#client.patch(this.#path(organizationId, `entries/${entryId}`), data); }
+    deleteEntry(organizationId, entryId)    { return this.#client.del(this.#path(organizationId, `entries/${entryId}`)); }
+    /** data: { at } to publish later. */
+    publish(organizationId, entryId, data)  { return this.#client.post(this.#path(organizationId, `entries/${entryId}/publish`), data); }
+    unpublish(organizationId, entryId)      { return this.#client.post(this.#path(organizationId, `entries/${entryId}/unpublish`)); }
+    /** { url, expires_at }: a private link to the draft. data: { language }. */
+    preview(organizationId, entryId, data)  { return this.#client.post(this.#path(organizationId, `entries/${entryId}/preview`), data); }
+    versions(organizationId, entryId)       { return this.#client.get(this.#path(organizationId, `entries/${entryId}/versions`)); }
+    /** Puts an earlier publish back into the draft. */
+    restoreVersion(organizationId, entryId, versionId) { return this.#client.post(this.#path(organizationId, `entries/${entryId}/versions/${versionId}/restore`)); }
+    /** { forms, booking_types, webchats, help_categories, images }: what blocks can point to. */
+    options(organizationId)                 { return this.#client.get(this.#path(organizationId, 'options')); }
+
+    categories(organizationId)              { return this.#client.get(this.#path(organizationId, 'categories')); }
+    /** data: { names: { es?, en? }, slug, position }. */
+    createCategory(organizationId, data)    { return this.#client.put(this.#path(organizationId, 'categories'), data); }
+    editCategory(organizationId, categoryId, data) { return this.#client.patch(this.#path(organizationId, `categories/${categoryId}`), data); }
+    deleteCategory(organizationId, categoryId) { return this.#client.del(this.#path(organizationId, `categories/${categoryId}`)); }
+
+    settings(organizationId)                { return this.#client.get(this.#path(organizationId, 'settings')); }
+    /** data: { home_entry_id, menu: [{ label: { es, en }, url }], color, font, logo_file_id, blog_name }. */
+    saveSettings(organizationId, data)      { return this.#client.patch(this.#path(organizationId, 'settings'), data); }
+}

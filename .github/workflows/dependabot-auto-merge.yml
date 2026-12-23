@@ -1,8 +1,8 @@
 name: Dependabot auto-merge
 
 # Squash-merges Dependabot PRs for patch and minor updates as soon as they merge clean.
-# Major updates are left open for a human. There is no PR test workflow in this repo, so nothing gates
-# this beyond mergeability. A merge made with GITHUB_TOKEN does not trigger other workflows: the deploy
+# Major updates are left open for a human. This job does not wait for tests.yml, so only the repository's
+# branch rules can hold a merge back. A merge made with GITHUB_TOKEN does not trigger other workflows: the deploy
 # and the master -> beta sync only run on the next normal push to master.
 
 on: pull_request

@@ -1,11 +1,13 @@
 # Insignia Education — CRM API SDK (JavaScript)
 
-> **Status: Active — the sole client for `insignia-education/crm-api`.**
-> A thin, zero-runtime-dependency JavaScript SDK wrapping the Laravel 12 backend
-> [`insignia-education/crm-api`](../crm-api). Consumed by
-> [`insignia-education/crm-front`](../crm-front) (React 19 + Vite 8 SPA) — it doesn't call
-> `crm-api` directly. Currently only wraps `crm-api`'s live `auth` endpoints; other resources are
-> added here as `crm-api`'s own route rebuild lands them (see "Scope right now" below).
+> **Status: Active — the only way any client talks to the Zubi API.**
+> A thin, zero-runtime-dependency JavaScript SDK wrapping the Laravel API
+> [`insignia-education/api.zubi.solutions`](../api.zubi.solutions). It covers sign-in and the rest of the product, for
+> three clients: the dashboard, the public site and the dashboard repo's render worker. No client calls the API by
+> itself.
+
+Below, `crm-api` means the API repo (`api.zubi.solutions`) and `crm-front` means the dashboard
+(`dashboard.zubi.solutions`).
 
 This is the canonical, agent-readable source of project guidance for this repo. `CLAUDE.md`
 (same directory) is a thin pointer to this file, and deeper reference material lives under
@@ -31,7 +33,7 @@ npm run lint   # ESLint
 
 ## What this is
 A zero-dependency JavaScript SDK that wraps the Insignia Education CRM API (`/api/v1`).
-Consumed by `insignia-education/crm-front` via `@insignia-education/crm-api-sdk-js`.
+Consumed by the clients listed under "Related repos" via `@insignia-education/crm-api-sdk-js`.
 
 Sibling of [`insignia-education/api-sdk-js`](../api-sdk-js) (same conventions, wraps a different
 backend — `crm-api` instead of `api`). If you already know that repo, this one will look familiar
@@ -42,7 +44,8 @@ on purpose.
 | Repo | Role |
 |---|---|
 | [`crm-api`](../crm-api) | Laravel backend this SDK wraps. Any endpoint added, renamed, or removed there must be mirrored here in the same task — see the "API ↔ SDK sync rule" below. |
-| [`crm-front`](../crm-front) | The only consumer. Talks to `crm-api` exclusively through this package — a method missing here is a method `crm-front` cannot use. |
+| [`crm-front`](../crm-front) | The dashboard (React + Vite), including `render-worker/`. Talks to `crm-api` through this package: a method missing here is a method it cannot use. |
+| [`zubi.solutions`](../zubi.solutions) | The public site (Next.js). Server and browser calls go through this package, without a session. |
 | [`api-sdk-js`](../api-sdk-js) | Sibling SDK for the unrelated `api` backend. Same conventions, different backend — useful as a reference for established patterns, not a dependency. |
 
 This SDK has no independent purpose — it only exists to mirror `crm-api`. When in doubt about what
@@ -75,11 +78,10 @@ src/
 
 ## Scope right now — only what's actually live in `crm-api`
 
-`crm-api/src/routes/api.php` currently only has the `auth` group registered (login, register,
-refresh, logout, google login, login-register-check, user) — everything else is mid-rebuild. This
-SDK only wraps `Auth` for the same reason `api-sdk-js` never wraps ahead of `api`: **if you can't
-point at the route/controller in `crm-api` that justifies a method, don't add it.** Add a resource
-class here in the same task its matching `crm-api` route actually gets built, not before.
+Every call a client makes is a method here, one class per resource in `src/api/v1/`. **If you can't point at the
+route/controller in `crm-api` that justifies a method, don't add it.** Add it in the same task its route gets built,
+not before. Not wrapped, because no client calls them: webhooks the API receives and pages the browser opens (their
+address still comes from a method, see `url()`).
 
 ## Usage pattern
 ```js
@@ -93,8 +95,9 @@ await api.auth.user();
 ## Auth — httpOnly cookie, mirrors `api-sdk-js`
 
 `crm-api` issues its JWT (`tymon/jwt-auth`) as an httpOnly `token` cookie via `Set-Cookie` — never
-in the response body. Every `Client` request goes out with `credentials: 'include'`, so in the
-browser the cookie is attached/read automatically and is never visible to JS. In Node (no native
+in the response body. `Client` requests go out with `credentials: 'include'` unless
+`configure({ credentials })` says otherwise, so in the browser the cookie is attached/read
+automatically and is never visible to JS. In Node (no native
 cookie jar on `fetch`), `Client` captures `Set-Cookie` into an in-memory map and replays it as a
 `Cookie:` header on later requests from the same instance — this is automatic, not something a
 caller has to wire up. `getCookie(name)`/`setCookie(name, value)` exist only for persisting or
@@ -115,6 +118,8 @@ exactly like `front` does against `api`.
 2. Create `src/api/v1/ResourceName.js` with a class that receives the client
 3. Register it in `src/api/v1/index.js`
 4. Write an integration test in `tests/integration/api/v1/resource-name.test.js`
+5. The API's CI calls every method (`scripts/list-calls.mjs`) and checks each address against its routes. When an
+   argument is a word of the address rather than an id, list the words in that script's `SAMPLES`.
 
 Verify a new/changed method by running its integration test against a locally running `crm-api`
 (`npm test`), not by scripting one-off `curl`/fetch calls in a shell. The integration test is the
@@ -141,7 +146,8 @@ The SDK is language-neutral — it must never contain human-readable strings.
 
 - Do not include hardcoded error messages or labels in SDK source.
 - Error objects thrown by the SDK must expose a machine-readable `status` (HTTP code) and `data`
-  (raw API body). The consuming app handles translation.
+  (raw API body), plus `serverMessage` and `reasons` read from that body. The consuming app handles
+  translation.
 - Do not add locale/language logic to the SDK — that belongs to the frontend.
 
 ## API ↔ SDK sync rule
@@ -152,9 +158,12 @@ same rule `api`/`api-sdk-js` follow.
 
 - New endpoint in `crm-api` → new method in the correct `src/api/v1/*.js` class
 - Removed endpoint → remove or deprecate the corresponding SDK method
-- Never leave the SDK behind the API; `crm-front` relies solely on this SDK
+- Never leave the SDK behind the API; every client relies solely on this SDK
 
 ## Every change bumps the version and propagates to `crm-front`
+
+The steps below name `crm-front`; they apply to every client that needs the change (the public site and
+`render-worker/package.json` pin an exact version too).
 
 **Any change to this SDK — a new method, a signature change, even a doc-comment-only edit — must,
 in the same task:**
