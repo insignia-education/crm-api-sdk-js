@@ -329,6 +329,13 @@ try {
 `site` writes an organization's pages, posts and landing pages, their categories and settings, and publishes them.
 `publicSite` is what a visitor reads, without a session. `adminSite` takes a page down.
 
+## Quotes, payments, invoices, goals and calls
+
+`quotes` writes and sends quotes, records receipts and checks online payments; `invoices` sets up the invoicing
+provider and issues invoices; `salesGoals` and `calls` are the monthly goals and the call log;
+`importedConversations` reads chat history brought from another CRM, and `companies.duplicates`, `merge`, `merges` and
+`undoMerge` join companies. `publicQuotes` is what a customer does with a quote's private link, without a session.
+
 ## Running tests
 
 ```bash

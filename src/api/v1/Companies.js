@@ -26,4 +26,12 @@ export default class Companies {
     /** Both resolve to the company's tag ids. */
     addTag(organizationId, companyId, tagId)    { return this.#client.put(`${this.#path(organizationId, companyId)}/tags/${tagId}`); }
     removeTag(organizationId, companyId, tagId) { return this.#client.del(`${this.#path(organizationId, companyId)}/tags/${tagId}`); }
+
+    /** A page of groups of companies that look alike: { data: [{ type, value, companies }] }. params: { page, per_page }. */
+    duplicates(organizationId, params)     { return this.#client.get(`/organizations/${organizationId}/companies/duplicates`, params); }
+    /** data: { from_company_id, into_company_id }. */
+    merge(organizationId, data)            { return this.#client.post(`/organizations/${organizationId}/companies/merge`, data); }
+    /** The merges that can still be undone. */
+    merges(organizationId)                 { return this.#client.get(`/organizations/${organizationId}/companies/merges`); }
+    undoMerge(organizationId, mergeId)     { return this.#client.post(`/organizations/${organizationId}/companies/merges/${mergeId}/undo`); }
 }
