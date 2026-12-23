@@ -7,6 +7,8 @@ export default class SendingDomains {
     constructor(client) { this.#client = client; }
 
     list(organizationId)             { return this.#client.get(`/organizations/${organizationId}/sending-domains`); }
+    /** [{ id, domain }] of the verified ones, for who has can_send_broadcasts or can_edit_organization_data. */
+    verified(organizationId)         { return this.#client.get(`/organizations/${organizationId}/sending-domains/verified`); }
     /** data: { domain }. Resolves to it with the DNS records to publish. */
     add(organizationId, data)        { return this.#client.put(`/organizations/${organizationId}/sending-domains`, data); }
     /** Looks for the records now. */

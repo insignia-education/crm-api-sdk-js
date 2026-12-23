@@ -349,6 +349,11 @@ with `conversations`.
 and `pipelines.stageProbabilities` suggests each stage's chance. `emailMarketing`, `sendingDomains`,
 `emailTemplates` and `emailConsents` set up campaigns, which are sent with `broadcasts` on channel `email`.
 
+## Personal data
+
+`privacyRequests` previews, asks for and downloads a contact's export, or asks for its deletion. `myData` is what the
+signed-in person sees of what organizations hold about them, and their say on marketing emails.
+
 ## Running tests
 
 ```bash

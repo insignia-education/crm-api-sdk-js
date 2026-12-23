@@ -19,6 +19,13 @@ test.each([
     ['sendingDomains.add', [1, data], 'PUT', `${org}/sending-domains`, data],
     ['sendingDomains.check', [1, 2], 'POST', `${org}/sending-domains/2/check`],
     ['sendingDomains.delete', [1, 2], 'DELETE', `${org}/sending-domains/2`],
+    ['sendingDomains.verified', [1], 'GET', `${org}/sending-domains/verified`],
+    ['privacyRequests.list', [1, { customer_id: 4 }], 'GET', `${org}/privacy-requests?customer_id=4`],
+    ['privacyRequests.get', [1, 2], 'GET', `${org}/privacy-requests/2`],
+    ['privacyRequests.preview', [1, 4], 'GET', `${org}/customers/4/privacy-requests/preview`],
+    ['privacyRequests.create', [1, 4, data], 'PUT', `${org}/customers/4/privacy-requests`, data],
+    ['myData.organizations', [], 'GET', '/me/organization-data'],
+    ['myData.setEmailMarketing', [1, false], 'PUT', '/me/organization-data/1/email-marketing', { allowed: false }],
     ['emailTemplates.list', [1, { page: 2 }], 'GET', `${org}/email-templates?page=2`],
     ['emailTemplates.get', [1, 2], 'GET', `${org}/email-templates/2`],
     ['emailTemplates.create', [1, data], 'PUT', `${org}/email-templates`, data],
@@ -46,6 +53,14 @@ test('the forecast downloads as a CSV file', async () => {
     await api.reports.csv(1, 'forecast', { lang: 'es' });
 
     expect(fetch.mock.calls[0][0]).toBe(`${BASE}/api/v1${org}/reports/forecast?lang=es&format=csv`);
+});
+
+test('a contact\'s export downloads as a file', async () => {
+    const { api, fetch } = client(() => new Response('zip'));
+
+    await expect(api.privacyRequests.download(1, 2)).resolves.toBeInstanceOf(Blob);
+
+    expect(fetch.mock.calls[0][0]).toBe(`${BASE}/api/v1${org}/privacy-requests/2/download`);
 });
 
 test.each([401, 403, 422, 503])('a refused forecast or campaign call rejects with %i and the reason', async (status) => {
