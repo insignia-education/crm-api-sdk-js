@@ -34,6 +34,7 @@ test.each([
     ['publicSite.sitemap', [], 'GET', '/public/site-sitemap'],
     ['publicSite.view', ['acme', 4], 'POST', '/public/acme/site/entries/4/view'],
     ['adminSite.block', [data], 'POST', '/admin/site/block', data],
+    ['adminSite.blocked', [{ page: 2 }], 'GET', '/admin/site/blocked?page=2'],
     ['adminSite.unblock', [4], 'POST', '/admin/site/4/unblock'],
 ])('%s calls its route', async (name, args, method, path, body = null) => {
     const { api, fetch } = client();
