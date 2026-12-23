@@ -9,6 +9,8 @@ export default class Conversations {
     get(organizationId, conversationId, params) { return this.#client.get(`/organizations/${organizationId}/conversations/${conversationId}`, params); }
     /** Starts, or reuses, a chat with { customer_id, type, organization_element_id, customer_element_id, email }. */
     create(organizationId, data)  { return this.#client.put(`/organizations/${organizationId}/conversations`, data); }
+    /** Reopens a closed chat. Resolves to the chat to carry on in. */
+    reopen(organizationId, conversationId)       { return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/duplicate`); }
     markAsRead(organizationId, conversationId)   { return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/read`); }
     /** Gives the chat to { user_id }. */
     assign(organizationId, conversationId, data) { return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/assign`, data); }

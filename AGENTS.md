@@ -118,6 +118,8 @@ exactly like `front` does against `api`.
 2. Create `src/api/v1/ResourceName.js` with a class that receives the client
 3. Register it in `src/api/v1/index.js`
 4. Write an integration test in `tests/integration/api/v1/resource-name.test.js`
+5. The API's CI calls every method (`scripts/list-calls.mjs`) and checks each address against its routes. When an
+   argument is a word of the address rather than an id, list the words in that script's `SAMPLES`.
 
 Verify a new/changed method by running its integration test against a locally running `crm-api`
 (`npm test`), not by scripting one-off `curl`/fetch calls in a shell. The integration test is the
