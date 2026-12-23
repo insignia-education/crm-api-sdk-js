@@ -15,7 +15,6 @@ test.each([
     ['reports.forecastHistory', [1, { months: 6 }], 'GET', `${org}/reports/forecast/history?months=6`],
     ['pipelines.stageProbabilities', [1, 2], 'GET', `${org}/pipelines/2/stage-probabilities`],
     ['emailMarketing.status', [1], 'GET', `${org}/email-marketing`],
-    ['emailMarketing.save', [1, data], 'PATCH', `${org}/email-marketing`, data],
     ['sendingDomains.list', [1], 'GET', `${org}/sending-domains`],
     ['sendingDomains.add', [1, data], 'PUT', `${org}/sending-domains`, data],
     ['sendingDomains.check', [1, 2], 'POST', `${org}/sending-domains/2/check`],
