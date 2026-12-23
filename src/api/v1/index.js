@@ -120,6 +120,12 @@ import PublicQuotes from './PublicQuotes.js';
 import SalesGoals from './SalesGoals.js';
 import Calls from './Calls.js';
 import ImportedConversations from './ImportedConversations.js';
+import PhoneAccounts from './PhoneAccounts.js';
+import PhoneNumbers from './PhoneNumbers.js';
+import VoiceAgents from './VoiceAgents.js';
+import CallConsents from './CallConsents.js';
+import WhatsappCalls from './WhatsappCalls.js';
+import Sms from './Sms.js';
 
 export default class CrmApiV1 extends CrmApi {
 
@@ -254,5 +260,11 @@ export default class CrmApiV1 extends CrmApi {
         this.salesGoals = new SalesGoals(this);
         this.calls = new Calls(this);
         this.importedConversations = new ImportedConversations(this);
+        this.phoneAccounts = new PhoneAccounts(this);
+        this.phoneNumbers = new PhoneNumbers(this);
+        this.voiceAgents = new VoiceAgents(this);
+        this.callConsents = new CallConsents(this);
+        this.whatsappCalls = new WhatsappCalls(this);
+        this.sms = new Sms(this);
     }
 }

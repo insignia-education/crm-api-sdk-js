@@ -18,7 +18,7 @@ export default class Quotes {
 
     /**
      * Freezes the version and makes a private link: { quote, token, url, delivery? }. With data.deliver
-     * ({ channel: 'chat' | 'email' | a chat channel, conversation_id, email, message, template, body, ... }) it is also sent.
+     * ({ channel: 'chat' | 'email' | a chat channel ('sms' among them), conversation_id, email, message, template, body, ... }) it is also sent.
      */
     send(organizationId, quoteId, data)   { return this.#client.post(this.#path(organizationId, quoteId, '/send'), data); }
     /** Every private link of the quote stops working. */

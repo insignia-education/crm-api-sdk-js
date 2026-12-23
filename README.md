@@ -336,6 +336,13 @@ provider and issues invoices; `salesGoals` and `calls` are the monthly goals and
 `importedConversations` reads chat history brought from another CRM, and `companies.duplicates`, `merge`, `merges` and
 `undoMerge` join companies. `publicQuotes` is what a customer does with a quote's private link, without a session.
 
+## Phone calls and SMS
+
+`phoneAccounts`, `phoneNumbers` and `voiceAgents` set up an organization's Twilio and ElevenLabs accounts, numbers and
+agents. `calls` also places, transfers and ends calls and reads recordings and transcripts; `callConsents` records who
+agreed to be called; `whatsappCalls` is calling on WhatsApp numbers; `sms` opens text chats, whose messages are sent
+with `conversations`.
+
 ## Running tests
 
 ```bash
