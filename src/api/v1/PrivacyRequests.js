@@ -1,6 +1,6 @@
 /**
  * A contact's copy of their data, or its deletion, done in the background. A request: { id, customer_id,
- * type: 'export' | 'delete', status: 'queued' | 'running' | 'done' | 'failed' | 'expired', error, requested_by,
+ * type: 'export' | 'delete', status: 'queued' | 'running' | 'done' | 'failed' | 'expired', error, error_code, requested_by,
  * created_at, finished_at, expires_at, downloaded_at, report }. Exports need can_export_data, deletions
  * can_erase_data.
  */
