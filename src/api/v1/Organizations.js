@@ -18,4 +18,8 @@ export default class Organizations {
     /** Usage of conversations, messages and storage, and how the organization is warned about it. */
     billingAlerts(organizationId)         { return this.#client.get(`/organizations/${organizationId}/billing-alerts`); }
     setBillingAlerts(organizationId, data) { return this.#client.put(`/organizations/${organizationId}/billing-alerts`, data); }
+    /** The getting started list: { hidden, steps: [{ step, done }] }. Needs can_edit_organization_data. */
+    onboarding(organizationId)            { return this.#client.get(`/organizations/${organizationId}/onboarding`); }
+    /** data: { hidden }. */
+    editOnboarding(organizationId, data)  { return this.#client.patch(`/organizations/${organizationId}/onboarding`, data); }
 }

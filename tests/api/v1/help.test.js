@@ -31,6 +31,8 @@ test.each([
     ['myTickets.get', [3], 'GET', '/me/tickets/3'],
     ['myTickets.create', [data], 'POST', '/me/tickets', data],
     ['myTickets.reply', [3, data], 'POST', '/me/tickets/3/messages', data],
+    ['organizations.onboarding', [1], 'GET', '/organizations/1/onboarding'],
+    ['organizations.editOnboarding', [1, data], 'PATCH', '/organizations/1/onboarding', data],
     ['publicHelp.index', ['ac me', { language: 'es' }], 'GET', '/public/ac%20me/help?language=es'],
     ['publicHelp.category', ['acme', 'c-1-billing'], 'GET', '/public/acme/help/categories/c-1-billing'],
     ['publicHelp.article', ['acme', 'a/b'], 'GET', '/public/acme/help/articles/a%2Fb'],
