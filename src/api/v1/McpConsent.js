@@ -5,6 +5,6 @@ export default class McpConsent {
 
     /** Which app is asking. params: the OAuth request it sent the person with. */
     request(params) { return this.#client.get('/mcp/oauth/request', params); }
-    /** data: the same OAuth request with { approve, allow_posting, allow_messaging }. Resolves with { redirect_url }. */
+    /** data: the same OAuth request with { approve, allow_posting, allow_messaging, allow_settings }. Resolves with { redirect_url }. */
     answer(data)    { return this.#client.post('/mcp/oauth/answer', data); }
 }
