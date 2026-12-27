@@ -30,7 +30,7 @@ export default class Billing {
 
     /**
      * What credit packs would cost, item by item, with the offers that apply by themselves and the coupons given. data:
-     * { messages, conversations, job_postings, products, render_minutes, videos, presentations, images, coupons }.
+     * { messages, conversations, job_postings, products, render_minutes, videos, presentations, images, events, coupons }.
      */
     quotePayment(organizationId, data) { return this.#client.post(`/organizations/${organizationId}/payments/quote`, data); }
     /** Buys credit packs with PayPal. data: as quotePayment. An order of 0 is paid at once: { status: 'paid', payment_id }. */
