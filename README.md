@@ -370,7 +370,7 @@ signed-in person sees of what organizations hold about them, and their say on ma
 
 ```bash
 npm run test:unit   # no backend needed
-npm test            # also the integration tests, which need a running API
+npm test            # also the integration tests: against beta, or CRM_API_BASE_URL (they register users)
 ```
 
 ## License

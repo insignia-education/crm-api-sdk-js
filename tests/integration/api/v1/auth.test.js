@@ -5,12 +5,12 @@ describe('Auth', () => {
         const user = await registerTestUser();
         await logout();
         const result = await api.auth.loginOrRegister(user.email);
-        expect(result).toEqual(['login']);
+        expect(result).toBe('login');
     });
 
     test('loginOrRegister returns register for an email with no account', async () => {
         const result = await api.auth.loginOrRegister(`nobody-${Date.now()}@gmail.com`);
-        expect(result).toEqual(['register']);
+        expect(result).toBe('register');
     });
 
     test('register creates a user, logs them in, and returns the user', async () => {

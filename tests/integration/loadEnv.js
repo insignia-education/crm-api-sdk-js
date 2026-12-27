@@ -14,3 +14,6 @@ try {
 } catch {
     // .env.test not found — tests will use existing process.env
 }
+
+// Never the SDK's own default, which is production: these tests register users.
+process.env.CRM_API_BASE_URL ||= 'https://api.beta.zubi.solutions';
