@@ -339,7 +339,9 @@ them and `connect` is the signed-in person's side of it; `chatEmbed` puts the te
 ## Quotes, payments, invoices, goals and calls
 
 `adminDiscounts` manages coupons and offers (administrators only). `billing` sells seats and storage by the month:
-`quoteSubscription`, `checkoutSubscription`, then `approveSubscription` when the buyer is back.
+`quoteSubscription`, `checkoutSubscription`, then `approveSubscription` when the buyer is back. `quotePayment` prices
+credit packs with the offers that apply by themselves and the coupons, before `createPaypalOrder` or
+`createStripeCheckout`; both answer `status: "paid"` and nothing to pay when the total is 0.
 
 `quotes` writes and sends quotes, records receipts and checks online payments; `invoices` sets up the invoicing
 provider and issues invoices; `salesGoals` and `calls` are the monthly goals and the call log;

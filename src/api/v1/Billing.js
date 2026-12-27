@@ -28,15 +28,15 @@ export default class Billing {
     /** The buyer is back. data: { reference }, PayPal's `token` or Stripe's `session_id` in the address. */
     approveSubscription(organizationId, data) { return this.#client.post(`/organizations/${organizationId}/subscriptions/approve`, data); }
 
+    /**
+     * What credit packs would cost, item by item, with the offers that apply by themselves and the coupons given. data:
+     * { messages, conversations, job_postings, products, render_minutes, videos, presentations, images, coupons }.
+     */
+    quotePayment(organizationId, data) { return this.#client.post(`/organizations/${organizationId}/payments/quote`, data); }
+    /** Buys credit packs with PayPal. data: as quotePayment. An order of 0 is paid at once: { status: 'paid', payment_id }. */
     createPaypalOrder(organizationId, data) { return this.#client.put(`/organizations/${organizationId}/paypal/orders`, data); }
     approvePaypalOrder(organizationId, data) { return this.#client.post(`/organizations/${organizationId}/paypal/orders/approve`, data); }
-    approvePaypalSubscription(organizationId, data) { return this.#client.put(`/organizations/${organizationId}/paypal/subscriptions/approve`, data); }
-    updatePaypalSubscription(organizationId, data) { return this.#client.patch(`/organizations/${organizationId}/paypal/subscriptions`, data); }
-    cancelPaypalSubscription(organizationId, data) { return this.#client.del(`/organizations/${organizationId}/paypal/subscriptions`, data); }
+    /** The same with Stripe. data: as quotePayment plus { success_url, cancel_url }. Send the buyer to `url`. */
     createStripeCheckout(organizationId, data) { return this.#client.put(`/organizations/${organizationId}/stripe/checkout`, data); }
     approveStripeCheckout(organizationId, data) { return this.#client.post(`/organizations/${organizationId}/stripe/checkout/approve`, data); }
-    createStripeSubscription(organizationId, data) { return this.#client.put(`/organizations/${organizationId}/stripe/subscriptions`, data); }
-    approveStripeSubscription(organizationId, data) { return this.#client.post(`/organizations/${organizationId}/stripe/subscriptions/approve`, data); }
-    updateStripeSubscription(organizationId, data) { return this.#client.patch(`/organizations/${organizationId}/stripe/subscriptions`, data); }
-    cancelStripeSubscription(organizationId, data) { return this.#client.del(`/organizations/${organizationId}/stripe/subscriptions`, data); }
 }
