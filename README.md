@@ -338,6 +338,9 @@ them and `connect` is the signed-in person's side of it; `chatEmbed` puts the te
 
 ## Quotes, payments, invoices, goals and calls
 
+`adminDiscounts` manages coupons and offers (administrators only). `billing` sells seats and storage by the month:
+`quoteSubscription`, `checkoutSubscription`, then `approveSubscription` when the buyer is back.
+
 `quotes` writes and sends quotes, records receipts and checks online payments; `invoices` sets up the invoicing
 provider and issues invoices; `salesGoals` and `calls` are the monthly goals and the call log;
 `importedConversations` reads chat history brought from another CRM, and `companies.duplicates`, `merge`, `merges` and

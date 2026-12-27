@@ -118,6 +118,7 @@ import PublicWebchat from './PublicWebchat.js';
 import Site from './Site.js';
 import PublicSite from './PublicSite.js';
 import AdminSite from './AdminSite.js';
+import AdminDiscounts from './AdminDiscounts.js';
 import Quotes from './Quotes.js';
 import Invoices from './Invoices.js';
 import PublicQuotes from './PublicQuotes.js';
@@ -268,6 +269,7 @@ export default class CrmApiV1 extends CrmApi {
         this.site = new Site(this);
         this.publicSite = new PublicSite(this);
         this.adminSite = new AdminSite(this);
+        this.adminDiscounts = new AdminDiscounts(this);
         this.quotes = new Quotes(this);
         this.invoices = new Invoices(this);
         this.publicQuotes = new PublicQuotes(this);
