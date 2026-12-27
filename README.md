@@ -324,6 +324,13 @@ try {
 
 ---
 
+## Other sites
+
+`clientSites` is the list of domains an organization works with Zubi from; `connectApps` sets up "Sign in with Zubi" on
+them and `connect` is the signed-in person's side of it; `chatEmbed` puts the team's chats in them.
+
+---
+
 ## Pages and posts
 
 `site` writes an organization's pages, posts and landing pages, their categories and settings, and publishes them.
