@@ -1,6 +1,6 @@
 /**
  * Writing an organization's pages, posts and landing pages. Needs can_manage_pages. Translations are { es?, en? }, each
- * { title, slug, excerpt, blocks, seo_title, seo_description, canonical_url, share_file_id }; a language sent as null is
+ * { title, slug, excerpt, blocks, seo_title, seo_description, canonical_url, share_file_id, share_title, share_description }; a language sent as null is
  * removed. What visitors read changes only when an entry is published.
  */
 export default class Site {
@@ -12,7 +12,7 @@ export default class Site {
     /** A page of entries without their blocks. params: { type, status, category_id, search, page, per_page }. */
     entries(organizationId, params)         { return this.#client.get(this.#path(organizationId, 'entries'), params); }
     entry(organizationId, entryId)          { return this.#client.get(this.#path(organizationId, `entries/${entryId}`)); }
-    /** data: { type: 'page'|'post'|'landing', translations, parent_id, cover_file_id, noindex, show_in_menu, category_ids }. */
+    /** data: { type: 'page'|'post'|'landing'|'project', translations, parent_id, cover_file_id, noindex, show_in_menu, category_ids }. */
     createEntry(organizationId, data)       { return this.#client.put(this.#path(organizationId, 'entries'), data); }
     /** Changes the draft. With data.version, answers 409 when someone else saved since it was read. */
     editEntry(organizationId, entryId, data) { return this.#client.patch(this.#path(organizationId, `entries/${entryId}`), data); }
@@ -34,7 +34,14 @@ export default class Site {
     editCategory(organizationId, categoryId, data) { return this.#client.patch(this.#path(organizationId, `categories/${categoryId}`), data); }
     deleteCategory(organizationId, categoryId) { return this.#client.del(this.#path(organizationId, `categories/${categoryId}`)); }
 
+    /** The pages every site has (home, blog, portfolio, contact and the policies), each with its own version's id or null. */
+    defaults(organizationId)                { return this.#client.get(this.#path(organizationId, 'defaults')); }
+    /** Makes the organization's own editable version of one; the entry. */
+    customizeDefault(organizationId, key)   { return this.#client.post(this.#path(organizationId, `defaults/${key}`)); }
+    /** How many paid pages and posts are used and allowed. */
+    usage(organizationId)                   { return this.#client.get(this.#path(organizationId, 'usage')); }
+
     settings(organizationId)                { return this.#client.get(this.#path(organizationId, 'settings')); }
-    /** data: { home_entry_id, menu: [{ label: { es, en }, url }], color, font, logo_file_id, blog_name }. */
+    /** data: { home_entry_id, menu: [{ label: { es, en }, url }], color, font, logo_file_id, share_file_id, blog_name }. */
     saveSettings(organizationId, data)      { return this.#client.patch(this.#path(organizationId, 'settings'), data); }
 }

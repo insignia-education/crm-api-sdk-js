@@ -8,6 +8,8 @@ export default class Driver {
     addVehicle(data) { return this.#client.post(`/me/driver/vehicles`, data); }
     editVehicle(vehicleId, data) { return this.#client.patch(`/me/driver/vehicles/${vehicleId}`, data); }
     makeCurrentVehicle(vehicleId) { return this.#client.post(`/me/driver/vehicles/${vehicleId}/current`); }
+    /** data: { price_per_km }; null for Zubi's standard price. */
+    setVehiclePrice(vehicleId, data) { return this.#client.put(`/me/driver/vehicles/${vehicleId}/price`, data); }
     uploadDocument(formData) { return this.#client.upload(`/me/driver/documents`, formData); }
     /** A document's file path, for download(). */
     documentPath(documentId) { return `/me/driver/documents/${documentId}/file`; }
@@ -19,6 +21,8 @@ export default class Driver {
     availableDeliveries() { return this.#client.get(`/me/driver/deliveries/available`); }
     deliveries() { return this.#client.get(`/me/driver/deliveries`); }
     acceptDelivery(deliveryId) { return this.#client.post(`/me/driver/deliveries/${deliveryId}/accept`); }
+    /** Says no to a delivery held for them. */
+    declineDelivery(deliveryId) { return this.#client.post(`/me/driver/deliveries/${deliveryId}/decline`); }
     releaseDelivery(deliveryId, data) { return this.#client.post(`/me/driver/deliveries/${deliveryId}/release`, data); }
     /** step: picked-up or nearby; data: { lat, lng }. */
     deliveryStep(deliveryId, step, data) { return this.#client.post(`/me/driver/deliveries/${deliveryId}/${step}`, data); }
