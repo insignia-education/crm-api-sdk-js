@@ -1,7 +1,8 @@
 /**
  * Coupons and offers. Administrators only. kind: 'coupons' or 'offers'. `percent` goes from 0 to 100.
  *
- * A coupon or offer: { cod, title, payment_method_id, currency_id, max_months, items: [{ payment_item_type_id, percent, amount }] },
+ * A coupon or offer: { cod, title, payment_method_id, currency_id, max_months, items: [{ payment_item_type_id, percent, amount }],
+ * partner_ids },
  * a coupon also { uses_left, expires_at } and an offer { enabled, date_start, date_end, next_date_start, next_date_end, user_ids, organization_ids }.
  */
 export default class AdminDiscounts {
@@ -10,7 +11,7 @@ export default class AdminDiscounts {
 
     /** What the forms choose from: { payment_item_types, payment_methods, currencies }. */
     options()              { return this.#client.get('/admin/discounts/options'); }
-    /** Users and organizations an offer can be for. params: { q }. */
+    /** Users, organizations and partners it can be for. params: { q }. */
     targets(params)        { return this.#client.get('/admin/discounts/targets', params); }
     /** A page, newest first. params: { q, page, per_page }. */
     list(kind, params)     { return this.#client.get(`/admin/discounts/${kind}`, params); }
