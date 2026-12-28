@@ -122,6 +122,7 @@ import AdminDiscounts from './AdminDiscounts.js';
 import Partners from './Partners.js';
 import Quotes from './Quotes.js';
 import Invoices from './Invoices.js';
+import PublicPartnerBills from './PublicPartnerBills.js';
 import PublicQuotes from './PublicQuotes.js';
 import SalesGoals from './SalesGoals.js';
 import Calls from './Calls.js';
@@ -274,6 +275,7 @@ export default class CrmApiV1 extends CrmApi {
         this.partners = new Partners(this);
         this.quotes = new Quotes(this);
         this.invoices = new Invoices(this);
+        this.publicPartnerBills = new PublicPartnerBills(this);
         this.publicQuotes = new PublicQuotes(this);
         this.salesGoals = new SalesGoals(this);
         this.calls = new Calls(this);

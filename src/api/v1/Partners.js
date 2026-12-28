@@ -2,7 +2,8 @@
  * Partners: whoever sells Zubi to their own organizations. Their team reads; the rest is for Zubi's employees, except
  * the team itself, which its managers change too.
  *
- * A partner: { id, name, slug, discount_percent, monthly_fee, billing_mode: 'direct'|'prepaid'|'monthly', credit_limit }.
+ * A partner: { id, name, slug, discount_percent, monthly_fee, billing_mode: 'direct'|'prepaid'|'monthly', credit_limit,
+ * contact_email, billing_details }.
  */
 export default class Partners {
     #client;
@@ -16,6 +17,12 @@ export default class Partners {
     usage(id, params)          { return this.#client.get(`/partners/${id}/usage`, params); }
     /** A month of its account: balance, totals, what each organization was given and every line. params: { month }. */
     account(id, params)        { return this.#client.get(`/partners/${id}/account`, params); }
+    /** Its bills, newest first, with the private link that pays each (url). */
+    bills(id)                  { return this.#client.get(`/partners/${id}/bills`); }
+    /** Its managers: what credit costs before buying it. data: { packs, users, storage }, as quoteCredit. */
+    quotePrepaid(id, data)     { return this.#client.post(`/partners/${id}/prepaid/quote`, data); }
+    /** Answers { url }: where PayPal takes the payment. data: as quotePrepaid plus { total }, the total of the quote. */
+    prepay(id, data)           { return this.#client.post(`/partners/${id}/prepaid`, data); }
     /** Adds someone who has an account, or changes them. data: { email, can_manage }. */
     setUser(id, data)          { return this.#client.put(`/partners/${id}/users`, data); }
     removeUser(id, userId)     { return this.#client.del(`/partners/${id}/users/${userId}`); }
@@ -30,6 +37,10 @@ export default class Partners {
     setOrganization(id, organizationId) { return this.#client.put(`/staff/partners/${id}/organizations/${organizationId}`); }
     /** Writes down money the partner paid, or a correction. data: { kind: 'payment'|'adjustment', amount, note }. */
     record(id, data)           { return this.#client.post(`/staff/partners/${id}/movements`, data); }
+    /** Bills what it owes now and emails it. Every month does it by itself. */
+    bill(id)                   { return this.#client.post(`/staff/partners/${id}/bills`); }
+    /** action: 'send' (again), 'paid' (some other way) or 'cancel'. */
+    changeBill(id, billId, action) { return this.#client.post(`/staff/partners/${id}/bills/${billId}/${action}`); }
     /** What the credit would cost. data: { organization_id, packs: { conversations, ... }, users: { quantity, months }, storage: { quantity, months } }. */
     quoteCredit(id, data)      { return this.#client.post(`/staff/partners/${id}/credit/quote`, data); }
     /** Gives it at once, on the partner's account. data: as quoteCredit plus { total }, the total of the quote. */

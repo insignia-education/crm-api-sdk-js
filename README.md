@@ -338,7 +338,8 @@ them and `connect` is the signed-in person's side of it; `chatEmbed` puts the te
 
 ## Quotes, payments, invoices, goals and calls
 
-`partners` is whoever sells Zubi to their own organizations: their team, usage and account. `adminDiscounts` manages
+`partners` is whoever sells Zubi to their own organizations: their team, usage, account and bills, which
+`publicPartnerBills` shows and pays by a private link without a session. `adminDiscounts` manages
 coupons and offers (administrators only). `billing` sells seats and storage by the month:
 `quoteSubscription`, `checkoutSubscription`, then `approveSubscription` when the buyer is back. `quotePayment` prices
 credit packs with the offers that apply by themselves and the coupons, before `createPaypalOrder` or
