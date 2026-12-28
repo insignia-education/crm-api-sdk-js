@@ -49,6 +49,7 @@ test.each([
     ['publicQuotes', 'reject', ['tok', data], 'POST', '/public/quotes/tok/reject', data],
     ['publicQuotes', 'startPayment', ['tok', data], 'POST', '/public/quotes/tok/payments', data],
     ['publicQuotes', 'capturePayment', ['tok', 6], 'POST', '/public/quotes/tok/payments/6/capture'],
+    ['publicPartnerBills', 'pdf', ['tok', { lang: 'es' }], 'GET', '/public/partner-bills/tok/pdf?lang=es'],
     ['salesGoals', 'list', [1, { month: '2027-01' }], 'GET', `${O}/goals?month=2027-01`],
     ['salesGoals', 'create', [1, data], 'PUT', `${O}/goals`, data],
     ['salesGoals', 'edit', [1, 2, data], 'PATCH', `${O}/goals/2`, data],
