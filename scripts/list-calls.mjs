@@ -11,6 +11,11 @@ const PLACEHOLDER = '{arg}';
 const each = (position, words) => words.map((word) => Array.from({ length: 8 }, (_, i) => (i === position ? word : PLACEHOLDER)));
 /** method → the argument lists to call it with, when a placeholder would not make a real address. */
 const SAMPLES = {
+    'adminDiscounts.list': each(0, ['coupons', 'offers']),
+    'adminDiscounts.get': each(0, ['coupons', 'offers']),
+    'adminDiscounts.create': each(0, ['coupons', 'offers']),
+    'adminDiscounts.edit': each(0, ['coupons', 'offers']),
+    'adminDiscounts.delete': each(0, ['coupons', 'offers']),
     'driver.deliveryStep': each(1, ['picked-up', 'nearby']),
     'portal.deleteAsset': each(0, ['whatsapp', 'facebook', 'instagram', 'telegram', 'email']),
     'reports.csv': each(1, ['new-leads', 'funnel', 'sales', 'response-time', 'tasks', 'forecast']),

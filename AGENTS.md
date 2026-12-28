@@ -121,10 +121,11 @@ exactly like `front` does against `api`.
 5. The API's CI calls every method (`scripts/list-calls.mjs`) and checks each address against its routes. When an
    argument is a word of the address rather than an id, list the words in that script's `SAMPLES`.
 
-Verify a new/changed method by running its integration test against a locally running `crm-api`
-(`npm test`), not by scripting one-off `curl`/fetch calls in a shell. The integration test is the
-artifact that proves the SDK and the API agree, and it's what keeps both repos in sync going
-forward — a curl call proves nothing once the terminal closes.
+Verify a new/changed method by running its integration test (`npm test`), not by scripting one-off
+`curl`/fetch calls in a shell. It runs against beta, or against the `CRM_API_BASE_URL` you set (a local
+`crm-api`); never production, as it registers users. The integration test is the artifact that proves the
+SDK and the API agree, and it's what keeps both repos in sync going forward — a curl call proves nothing
+once the terminal closes.
 
 `crm-api` has no seeded test user (unlike `api`'s base migration) — integration tests register
 their own throwaway user via the live `register` endpoint (see `tests/helpers.js`'s

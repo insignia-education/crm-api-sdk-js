@@ -338,6 +338,11 @@ them and `connect` is the signed-in person's side of it; `chatEmbed` puts the te
 
 ## Quotes, payments, invoices, goals and calls
 
+`adminDiscounts` manages coupons and offers (administrators only). `billing` sells seats and storage by the month:
+`quoteSubscription`, `checkoutSubscription`, then `approveSubscription` when the buyer is back. `quotePayment` prices
+credit packs with the offers that apply by themselves and the coupons, before `createPaypalOrder` or
+`createStripeCheckout`; both answer `status: "paid"` and nothing to pay when the total is 0.
+
 `quotes` writes and sends quotes, records receipts and checks online payments; `invoices` sets up the invoicing
 provider and issues invoices; `salesGoals` and `calls` are the monthly goals and the call log;
 `importedConversations` reads chat history brought from another CRM, and `companies.duplicates`, `merge`, `merges` and
@@ -365,7 +370,7 @@ signed-in person sees of what organizations hold about them, and their say on ma
 
 ```bash
 npm run test:unit   # no backend needed
-npm test            # also the integration tests, which need a running API
+npm test            # also the integration tests: against beta, or CRM_API_BASE_URL (they register users)
 ```
 
 ## License
