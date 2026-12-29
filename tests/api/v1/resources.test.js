@@ -584,7 +584,32 @@ test.each([
     ['deliveries.cancel', [1, 2], 'POST', '/organizations/1/deliveries/2/cancel'],
     ['deliveries.plan', [1, data], 'POST', '/organizations/1/deliveries/plan', data],
     ['deliveries.toPay', [1, { paid: 1 }], 'GET', '/organizations/1/deliveries/to-pay?paid=1'],
-    ['deliveries.markPaid', [1, data], 'POST', '/organizations/1/deliveries/paid', data],
+    ['deliveries.prices', [data], 'GET', '/delivery-prices?key=val'],
+    ['countries.banks', [data], 'GET', '/banks?key=val'],
+    ['driver.payoutMethods', [], 'GET', '/me/driver/payout-methods'],
+    ['driver.setPayoutMethods', [data], 'PUT', '/me/driver/payout-methods', data],
+    ['driver.route', [], 'GET', '/me/driver/route'],
+    ['driver.acceptDeliveries', [data], 'POST', '/me/driver/deliveries/accept', data],
+    ['driver.pickUpDeliveries', [data], 'POST', '/me/driver/deliveries/picked-up', data],
+    ['staffPay.pricing', [], 'GET', '/staff/vehicle-limits/pricing'],
+    ['staffPay.setPricing', [data], 'PUT', '/staff/vehicle-limits/pricing', data],
+    ['storageCenters.list', [1], 'GET', '/organizations/1/storage-centers'],
+    ['storageCenters.apply', [1, data], 'POST', '/organizations/1/storage-centers', data],
+    ['storageCenters.edit', [1, 2, data], 'PATCH', '/organizations/1/storage-centers/2', data],
+    ['storageCenters.close', [1, 2], 'POST', '/organizations/1/storage-centers/2/close'],
+    ['storageCenters.packages', [1, 2], 'GET', '/organizations/1/storage-centers/2/packages'],
+    ['storageCenters.receive', [1, 2, data], 'POST', '/organizations/1/storage-centers/2/receive', data],
+    ['storageCenters.returned', [1, 2, 3], 'POST', '/organizations/1/storage-centers/2/packages/3/returned'],
+    ['storageCenters.income', [1, 2, data], 'GET', '/organizations/1/storage-centers/2/income?key=val'],
+    ['storageCenters.confirmPayment', [1, 2, 3, data], 'POST', '/organizations/1/storage-centers/2/income/3', data],
+    ['storageCenters.payoutMethods', [1, 2], 'GET', '/organizations/1/storage-centers/2/payout-methods'],
+    ['storageCenters.setPayoutMethods', [1, 2, data], 'PUT', '/organizations/1/storage-centers/2/payout-methods', data],
+    ['storageCenters.available', [1], 'GET', '/organizations/1/storage-centers/available'],
+    ['storageCenters.toPay', [1, data], 'GET', '/organizations/1/storage-centers/to-pay?key=val'],
+    ['staffStorageCenters.list', [data], 'GET', '/staff/storage-centers?key=val'],
+    ['staffStorageCenters.approve', [2, data], 'POST', '/staff/storage-centers/2/approve', data],
+    ['staffStorageCenters.reject', [2, data], 'POST', '/staff/storage-centers/2/reject', data],
+    ['staffStorageCenters.suspend', [2, data], 'POST', '/staff/storage-centers/2/suspend', data],
     ['deliveries.mine', [], 'GET', '/me/deliveries'],
     ['deliveries.rate', [2, data], 'POST', '/me/deliveries/2/rating', data],
     ['driver.get', [], 'GET', '/me/driver'],
@@ -788,11 +813,25 @@ test.each([
 test.each([
     ['deliveries.proofPath', [1, 2], '/organizations/1/deliveries/2/proof'],
     ['driver.documentPath', [2], '/me/driver/documents/2/file'],
+    ['driver.slipPath', [2], '/me/driver/payouts/2/slip'],
+    ['deliveries.slipPath', [1, 2], '/organizations/1/payouts/2/slip'],
+    ['storageCenters.slipPath', [1, 2, 3], '/organizations/1/storage-centers/2/payouts/3/slip'],
     ['staffDrivers.documentPath', [2], '/staff/drivers/documents/2/file'],
 ])('%s is a path on the API', (name, args, path) => {
     const [resource, call] = name.split('.');
 
     expect(new CrmApiV1(BASE)[resource][call](...args)).toBe(path);
+});
+
+test.each([
+    ['deliveries', '/organizations/1/deliveries/paid'],
+    ['storageCenters', '/organizations/1/storage-centers/paid'],
+])('%s.markPaid sends the slip as a form', async (resource, path) => {
+    const fetch = jest.fn(async () => new Response('{}'));
+    const form = new FormData();
+    await new CrmApiV1(BASE).configure({ fetch })[resource].markPaid(1, form);
+
+    expect(fetch.mock.calls[0]).toEqual([`${BASE}/api/v1${path}`, expect.objectContaining({ method: 'POST', body: form })]);
 });
 
 test('download passes the cache mode on when it is given', async () => {

@@ -7,6 +7,10 @@ export default class StaffPay {
     editShift(shiftId, data) { return this.#client.patch(`/staff/pay/shifts/${shiftId}`, data); }
     /** How much each vehicle type carries, and the most its drivers may ask per km. */
     vehicleLimits() { return this.#client.get('/staff/vehicle-limits'); }
-    /** data: { max_kg, length_cm, width_cm, height_cm, max_packages, max_per_km, currency_id }; null: no limit. */
+    /** data: { max_kg, length_cm, width_cm, height_cm, max_packages, min_pay, suggested_per_km, max_per_km, currency_id }; null: no limit. Only admins. */
     setVehicleLimits(type, data) { return this.#client.put(`/staff/vehicle-limits/${type}`, data); }
+    /** The rest of the price logic: rating rules, how full a shared vehicle counts as, the price of storage. */
+    pricing() { return this.#client.get('/staff/vehicle-limits/pricing'); }
+    /** Every rule, as pricing() returns them. Only admins. */
+    setPricing(data) { return this.#client.put('/staff/vehicle-limits/pricing', data); }
 }
