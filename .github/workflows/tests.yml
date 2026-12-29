@@ -12,6 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          # pr-coverage.mjs diffs against the PR's base commit.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v6
         with:
@@ -20,4 +23,13 @@ jobs:
       - run: npm ci
       - run: npm run lint
       # Unit tests only: the integration suite needs a live crm-api backend.
-      - run: npm run test:unit
+      - run: npm run test:unit -- --coverage --coverageReporters=json --coverageReporters=text-summary
+
+      # The same rule as the API's, the dashboard's and the site's. The table is in the run's summary.
+      - name: Changed lines must be fully covered
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Without this the pipe would hide the failure.
+          set -o pipefail
+          node scripts/pr-coverage.mjs "$BASE" coverage/coverage-final.json --min 100 | tee -a "$GITHUB_STEP_SUMMARY"
