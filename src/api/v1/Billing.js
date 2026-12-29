@@ -14,6 +14,8 @@ export default class Billing {
     payments(organizationId, params) { return this.#client.get(`/organizations/${organizationId}/payments/search`, params); }
     /** One payment: its items, discounts, timeline and the others paid with it. */
     payment(organizationId, paymentId) { return this.#client.get(`/organizations/${organizationId}/payments/${paymentId}/detail`); }
+    /** Our PDF invoice for a payment with `has_invoice`. params: { lang: 'en'|'es' }. */
+    invoicePdf(organizationId, paymentId, params) { return this.#client.download(`/organizations/${organizationId}/payments/${paymentId}/invoice`, { params }); }
     /** Administrators only, as rejectPayment. */
     verifyPayment(organizationId, paymentId) { return this.#client.post(`/organizations/${organizationId}/payments/${paymentId}/verify`); }
     /** data: { note }. */
