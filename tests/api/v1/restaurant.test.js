@@ -9,6 +9,7 @@ function client(response = () => new Response('{"success":true,"response":{"id":
 }
 
 test.each([
+    ['organizationMarketplace.listings', [1, { page: 2 }], 'GET', '/organizations/1/marketplace/listings?page=2'],
     ['restaurant.get', [1], 'GET', '/organizations/1/restaurant'],
     ['restaurant.editSettings', [1, data], 'PATCH', '/organizations/1/restaurant/settings', data],
     ['restaurant.createArea', [1, data], 'PUT', '/organizations/1/restaurant/areas', data],
