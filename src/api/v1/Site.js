@@ -12,7 +12,7 @@ export default class Site {
     /** A page of entries without their blocks. params: { type, status, category_id, search, page, per_page }. */
     entries(organizationId, params)         { return this.#client.get(this.#path(organizationId, 'entries'), params); }
     entry(organizationId, entryId)          { return this.#client.get(this.#path(organizationId, `entries/${entryId}`)); }
-    /** data: { type: 'page'|'post'|'landing'|'project', translations, parent_id, cover_file_id, noindex, show_in_menu, category_ids }. */
+    /** data: { type: 'page'|'post'|'landing'|'project', translations, parent_id, cover_file_id, noindex, show_in_menu, menu_id, category_ids }. */
     createEntry(organizationId, data)       { return this.#client.put(this.#path(organizationId, 'entries'), data); }
     /** Changes the draft. With data.version, answers 409 when someone else saved since it was read. */
     editEntry(organizationId, entryId, data) { return this.#client.patch(this.#path(organizationId, `entries/${entryId}`), data); }
@@ -40,6 +40,16 @@ export default class Site {
     customizeDefault(organizationId, key)   { return this.#client.post(this.#path(organizationId, `defaults/${key}`)); }
     /** How many paid pages and posts are used and allowed. */
     usage(organizationId)                   { return this.#client.get(this.#path(organizationId, 'usage')); }
+
+    /**
+     * { menus: [{ id, name, is_default, items }], automatic: items }: "automatic" is what the site shows while it has no
+     * menus. An item is { label: { es?, en? }, entry_id | page ('home', 'blog'...) | url, button, children: [items] }.
+     */
+    menus(organizationId)                   { return this.#client.get(this.#path(organizationId, 'menus')); }
+    /** data: { name, items, is_default }. The first one is the default. A page chooses another with its menu_id, or none with 0. */
+    createMenu(organizationId, data)        { return this.#client.put(this.#path(organizationId, 'menus'), data); }
+    editMenu(organizationId, menuId, data)  { return this.#client.patch(this.#path(organizationId, `menus/${menuId}`), data); }
+    deleteMenu(organizationId, menuId)      { return this.#client.del(this.#path(organizationId, `menus/${menuId}`)); }
 
     settings(organizationId)                { return this.#client.get(this.#path(organizationId, 'settings')); }
     /** data: { home_entry_id, menu: [{ label: { es, en }, url }], color, font, logo_file_id, share_file_id, blog_name }. */
