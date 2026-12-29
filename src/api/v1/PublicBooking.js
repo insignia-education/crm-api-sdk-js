@@ -11,6 +11,10 @@ export default class PublicBooking {
 
     /** { time_zone, types }. */
     types(username) { return this.#client.get(`/public/${encodeURIComponent(username)}/booking-types`); }
+    /** One type, also a member's own: with `member` ({ name, slug }), null for the organization's. */
+    type(username, slug) { return this.#client.get(this.#type(username, slug)); }
+    /** What is on a member's own meeting link: { name, slug, types }. */
+    member(username, slug) { return this.#client.get(`/public/${encodeURIComponent(username)}/booking-members/${encodeURIComponent(slug)}`); }
     /** Free times, at most 31 days. params: { from, to, time_zone }. */
     slots(username, slug, params) { return this.#client.get(`${this.#type(username, slug)}/slots`, params); }
     /**

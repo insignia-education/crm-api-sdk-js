@@ -31,6 +31,8 @@ test.each([
     ['myBookings.move', [3, data], 'POST', '/me/bookings/3/move', data],
     ['myBookings.cancel', [3, data], 'POST', '/me/bookings/3/cancel', data],
     ['publicBooking.types', ['ac me'], 'GET', '/public/ac%20me/booking-types'],
+    ['publicBooking.type', ['acme', 'a/b'], 'GET', '/public/acme/booking-types/a%2Fb'],
+    ['publicBooking.member', ['acme', 'ana'], 'GET', '/public/acme/booking-members/ana'],
     ['publicBooking.slots', ['acme', 'a/b', { from: 'a' }], 'GET', '/public/acme/booking-types/a%2Fb/slots?from=a'],
     ['publicBooking.options', ['acme', 'call', data], 'POST', '/public/acme/booking-types/call/options', data],
     ['publicBooking.book', ['acme', 'call', data], 'POST', '/public/acme/booking-types/call/bookings', data],
