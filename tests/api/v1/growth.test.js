@@ -63,6 +63,14 @@ test('a contact\'s export downloads as a file', async () => {
     expect(fetch.mock.calls[0][0]).toBe(`${BASE}/api/v1${org}/privacy-requests/2/download`);
 });
 
+test('an organization\'s invoice downloads as a file', async () => {
+    const { api, fetch } = client(() => new Response('zip'));
+
+    await expect(api.billing.invoicePdf(1, 2, { lang: 'es' })).resolves.toBeInstanceOf(Blob);
+
+    expect(fetch.mock.calls[0][0]).toBe(`${BASE}/api/v1${org}/payments/2/invoice?lang=es`);
+});
+
 test.each([401, 403, 422, 503])('a refused forecast or campaign call rejects with %i and the reason', async (status) => {
     const { api } = client(() => new Response('{"error":"validations.email_marketing.unavailable"}', { status }));
 
