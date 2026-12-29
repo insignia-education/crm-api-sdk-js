@@ -8,8 +8,6 @@ export default class Driver {
     addVehicle(data) { return this.#client.post(`/me/driver/vehicles`, data); }
     editVehicle(vehicleId, data) { return this.#client.patch(`/me/driver/vehicles/${vehicleId}`, data); }
     makeCurrentVehicle(vehicleId) { return this.#client.post(`/me/driver/vehicles/${vehicleId}/current`); }
-    /** data: { price_per_km, minimum_price, currency_id }; price_per_km null: no deliveries with it. */
-    setVehiclePrice(vehicleId, data) { return this.#client.put(`/me/driver/vehicles/${vehicleId}/price`, data); }
     uploadDocument(formData) { return this.#client.upload(`/me/driver/documents`, formData); }
     /** A document's file path, for download(). */
     documentPath(documentId) { return `/me/driver/documents/${documentId}/file`; }

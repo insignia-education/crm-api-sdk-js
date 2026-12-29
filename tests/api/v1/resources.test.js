@@ -496,7 +496,6 @@ test.each([
     ['marketplace.reviews', [1, { listing_id: 2 }], 'GET', '/marketplace/organizations/1/reviews?listing_id=2'],
     ['marketplace.reviewOrder', [2, data], 'POST', '/me/marketplace-orders/2/reviews', data],
     ['guestOrders.review', ['tok', data], 'POST', '/marketplace/guest/orders/tok/reviews', data],
-    ['driver.setVehiclePrice', [2, data], 'PUT', '/me/driver/vehicles/2/price', data],
     ['driver.setPaymentDetails', [data], 'PUT', '/me/driver/payment-details', data],
     ['driver.confirmPayment', [2, data], 'POST', '/me/driver/deliveries/2/payment', data],
     ['driver.declineDelivery', [2], 'POST', '/me/driver/deliveries/2/decline'],
