@@ -8,9 +8,10 @@ export default class Bookings {
 
     /** { user_id, name, time_zone, effective_time_zone, has_hours } of each member one may edit. */
     members(organizationId)        { return this.#client.get(`/organizations/${organizationId}/booking/members`); }
-    /** With hours ({ weekday (1 Monday), start, end }) and time_off ({ id, from, to, reason }). */
+    /** With hours ({ weekday (1 Monday), start, end }) and time_off ({ id, from, to, reason }), slug (the end of
+     * their meeting link) and calendar (whether their Google Calendar is connected). */
     member(organizationId, userId) { return this.#client.get(`/organizations/${organizationId}/booking/members/${userId}`); }
-    /** data: { time_zone (null: the organization's), hours }. Hours, when sent, replace all of them. */
+    /** data: { time_zone (null: the organization's), hours, slug }. Hours, when sent, replace all of them. */
     editMember(organizationId, userId, data) { return this.#client.patch(`/organizations/${organizationId}/booking/members/${userId}`, data); }
     /** data: { from, to, reason }. Dates alone are whole days, the last included. */
     addTimeOff(organizationId, userId, data) { return this.#client.put(`/organizations/${organizationId}/booking/members/${userId}/time-off`, data); }
@@ -22,8 +23,9 @@ export default class Bookings {
     type(organizationId, typeId) { return this.#client.get(`/organizations/${organizationId}/booking/types/${typeId}`); }
     /**
      * data: { name, duration, description, slug, buffer_before, buffer_after, minimum_notice, days_ahead, slot_step,
-     * place: 'address' | 'online', organization_address_id, meeting_link, creates_lead, enabled, user_ids }.
-     * Times in minutes.
+     * place: 'address' | 'online', organization_address_id, location (an address written by hand), meeting_link,
+     * creates_lead, enabled, user_ids, choose_member (the visitor chooses who attends) }. Times in minutes.
+     * With personal: true it is made as one's own, on one's meeting link.
      */
     createType(organizationId, data)         { return this.#client.put(`/organizations/${organizationId}/booking/types`, data); }
     editType(organizationId, typeId, data)   { return this.#client.patch(`/organizations/${organizationId}/booking/types/${typeId}`, data); }
