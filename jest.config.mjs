@@ -27,6 +27,7 @@ const config = {
             displayName: 'unit',
             testMatch: [
                 '<rootDir>/tests/client.test.js',
+                '<rootDir>/tests/tracker.test.js',
                 '<rootDir>/tests/api/**/*.test.js',
             ],
             transform: { '^.+\\.(js|jsx)$': 'babel-jest' },

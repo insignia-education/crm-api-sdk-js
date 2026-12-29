@@ -1,6 +1,6 @@
 {
   "name": "@insignia-education/crm-api-sdk-js",
-  "version": "0.41.0",
+  "version": "0.42.0",
   "description": "JavaScript SDK for the Insignia Education CRM API",
   "main": "index.js",
   "type": "module",
@@ -11,7 +11,8 @@
   "exports": {
     ".": "./src/index.js",
     "./api": "./src/api/v1/index.js",
-    "./api/v1": "./src/api/v1/index.js"
+    "./api/v1": "./src/api/v1/index.js",
+    "./tracker": "./src/tracker.js"
   },
   "scripts": {
     "test": "jest --selectProjects unit && jest --selectProjects integration --runInBand --testTimeout=60000",

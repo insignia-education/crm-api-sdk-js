@@ -39,6 +39,17 @@ export default class Reports {
     forecast(organizationId, params)     { return this.#client.get(`/organizations/${organizationId}/reports/forecast`, params); }
     /** Each month's forecast as it stood when the month began, next to what was won. params: { pipeline_id, user_id, months }. */
     forecastHistory(organizationId, params) { return this.#client.get(`/organizations/${organizationId}/reports/forecast/history`, params); }
+    // The organization's own site, without cookies. params: { from, to }; by default, the last 30 days.
+
+    /**
+     * { totals, previous, days, pages, sources, campaigns, screens, languages, events, users, usage }. A visitor is
+     * counted once a day; `users` names only the members and customers of the organization.
+     */
+    site(organizationId, params)          { return this.#client.get(`/organizations/${organizationId}/analytics`, params); }
+    /** The most frequent values of a field of the events. params also takes { field, key }. */
+    siteBreakdown(organizationId, params) { return this.#client.get(`/organizations/${organizationId}/analytics/breakdown`, params); }
+    /** The events one by one, newest first. params also takes { key, field, value, page, per_page }. */
+    siteEvents(organizationId, params)    { return this.#client.get(`/organizations/${organizationId}/analytics/events`, params); }
     /**
      * A sales report as a CSV Blob. report: 'new-leads' | 'funnel' | 'sales' | 'response-time' | 'tasks' | 'forecast';
      * params also takes lang: 'en' | 'es', the language of the file.
