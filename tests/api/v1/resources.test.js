@@ -696,6 +696,7 @@ test.each([
     ['aiModels.list', [], 'GET', '/admin/ai-models'],
     ['aiModels.enable', [data], 'POST', '/admin/ai-models', data],
     ['aiModels.edit', [2, data], 'PUT', '/admin/ai-models/2', data],
+    ['aiModels.forOrganization', [7], 'GET', '/organizations/7/ai-models'],
     ['githubActions.status', [{ limit: 5 }], 'GET', '/admin/actions/status?limit=5'],
     ['githubActions.jobs', ['crm-api', 2], 'GET', '/admin/actions/crm-api/runs/2/jobs'],
     ['githubActions.rerunJob', ['crm-api', 2], 'POST', '/admin/actions/crm-api/jobs/2/rerun'],
