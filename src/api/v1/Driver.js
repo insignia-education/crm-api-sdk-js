@@ -20,6 +20,17 @@ export default class Driver {
     pay() { return this.#client.get(`/me/driver/pay`); }
     /** data: { payment_details }: how businesses pay you. */
     setPaymentDetails(data) { return this.#client.put(`/me/driver/payment-details`, data); }
+    /** The ways businesses can pay you: they decide which deliveries you are offered. */
+    payoutMethods() { return this.#client.get(`/me/driver/payout-methods`); }
+    /** data: { methods: [{ type, bank_id, country_id, network, details }] }; replaces them all. */
+    setPayoutMethods(data) { return this.#client.put(`/me/driver/payout-methods`, data); }
+    /** The path of the slip of a payment, for download(). */
+    slipPath(payoutId) { return `/me/driver/payouts/${payoutId}/slip`; }
+    /** Your stops in order: { stops, distance_km, not_on_map }. */
+    route() { return this.#client.get(`/me/driver/route`); }
+    /** Several at once, each with { id, ok, reason }. data: { delivery_ids }. */
+    acceptDeliveries(data) { return this.#client.post(`/me/driver/deliveries/accept`, data); }
+    pickUpDeliveries(data) { return this.#client.post(`/me/driver/deliveries/picked-up`, data); }
     /** data: { received }: whether a payment a business says it made arrived. */
     confirmPayment(deliveryId, data) { return this.#client.post(`/me/driver/deliveries/${deliveryId}/payment`, data); }
     availableDeliveries() { return this.#client.get(`/me/driver/deliveries/available`); }
