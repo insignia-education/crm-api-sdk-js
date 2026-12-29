@@ -3,7 +3,8 @@ export default class OrganizationMarketplace {
     #client;
     constructor(client) { this.#client = client; }
 
-    listings(organizationId) { return this.#client.get(`/organizations/${organizationId}/marketplace/listings`); }
+    /** A page of 20, the newest first. params: { page }. */
+    listings(organizationId, params) { return this.#client.get(`/organizations/${organizationId}/marketplace/listings`, params); }
     listing(organizationId, listingId) { return this.#client.get(`/organizations/${organizationId}/marketplace/listings/${listingId}`); }
     createListing(organizationId, data) { return this.#client.put(`/organizations/${organizationId}/marketplace/listings`, data); }
     editListing(organizationId, listingId, data) { return this.#client.patch(`/organizations/${organizationId}/marketplace/listings/${listingId}`, data); }

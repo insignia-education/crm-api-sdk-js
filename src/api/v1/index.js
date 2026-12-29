@@ -101,6 +101,8 @@ import PublicTickets from './PublicTickets.js';
 import Bookings from './Bookings.js';
 import MyBookings from './MyBookings.js';
 import PublicBooking from './PublicBooking.js';
+import Restaurant from './Restaurant.js';
+import PublicRestaurant from './PublicRestaurant.js';
 import Segments from './Segments.js';
 import OptOuts from './OptOuts.js';
 import MessagingSettings from './MessagingSettings.js';
@@ -256,6 +258,8 @@ export default class CrmApiV1 extends CrmApi {
         this.bookings = new Bookings(this);
         this.myBookings = new MyBookings(this);
         this.publicBooking = new PublicBooking(this);
+        this.restaurant = new Restaurant(this);
+        this.publicRestaurant = new PublicRestaurant(this);
         this.segments = new Segments(this);
         this.optOuts = new OptOuts(this);
         this.messagingSettings = new MessagingSettings(this);
