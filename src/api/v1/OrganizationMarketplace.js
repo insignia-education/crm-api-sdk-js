@@ -17,9 +17,6 @@ export default class OrganizationMarketplace {
     editPaymentMethod(organizationId, methodId, data) { return this.#client.patch(`/organizations/${organizationId}/marketplace/payment-methods/${methodId}`, data); }
     togglePaymentMethod(organizationId, methodId) { return this.#client.post(`/organizations/${organizationId}/marketplace/payment-methods/${methodId}/toggle`); }
     deletePaymentMethod(organizationId, methodId) { return this.#client.del(`/organizations/${organizationId}/marketplace/payment-methods/${methodId}`); }
-    shippingRates(organizationId) { return this.#client.get(`/organizations/${organizationId}/marketplace/shipping-rates`); }
-    saveShippingRate(organizationId, data) { return this.#client.put(`/organizations/${organizationId}/marketplace/shipping-rates`, data); }
-    deleteShippingRate(organizationId, rateId) { return this.#client.del(`/organizations/${organizationId}/marketplace/shipping-rates/${rateId}`); }
     orders(organizationId) { return this.#client.get(`/organizations/${organizationId}/marketplace/orders`); }
     verifyOrder(organizationId, orderId) { return this.#client.post(`/organizations/${organizationId}/marketplace/orders/${orderId}/verify`); }
     rejectOrder(organizationId, orderId, data) { return this.#client.post(`/organizations/${organizationId}/marketplace/orders/${orderId}/reject`, data); }
