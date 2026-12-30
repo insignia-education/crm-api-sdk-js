@@ -1,4 +1,4 @@
-/** Zubi staff: drivers' shifts and vehicle limits. */
+/** Zaarpa staff: drivers' shifts and vehicle limits. */
 export default class StaffPay {
     #client;
     constructor(client) { this.#client = client; }

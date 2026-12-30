@@ -326,7 +326,7 @@ try {
 
 ## Other sites
 
-`clientSites` is the list of domains an organization works with Zubi from; `connectApps` sets up "Sign in with Zubi" on
+`clientSites` is the list of domains an organization works with Zaarpa from; `connectApps` sets up "Sign in with Zaarpa" on
 them and `connect` is the signed-in person's side of it; `chatEmbed` puts the team's chats in them.
 
 ---
@@ -338,7 +338,7 @@ them and `connect` is the signed-in person's side of it; `chatEmbed` puts the te
 
 ## Quotes, payments, invoices, goals and calls
 
-`partners` is whoever sells Zubi to their own organizations: their team, usage, account and bills, which
+`partners` is whoever sells Zaarpa to their own organizations: their team, usage, account and bills, which
 `publicPartnerBills` shows and pays by a private link without a session. `adminDiscounts` manages
 coupons and offers (administrators only). `billing` sells seats and storage by the month:
 `quoteSubscription`, `checkoutSubscription`, then `approveSubscription` when the buyer is back. `quotePayment` prices

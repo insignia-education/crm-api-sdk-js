@@ -1,13 +1,13 @@
 # Insignia Education — CRM API SDK (JavaScript)
 
-> **Status: Active — the only way any client talks to the Zubi API.**
+> **Status: Active — the only way any client talks to the Zaarpa API.**
 > A thin, zero-runtime-dependency JavaScript SDK wrapping the Laravel API
-> [`insignia-education/api.zubi.solutions`](../api.zubi.solutions). It covers sign-in and the rest of the product, for
+> [`insignia-education/api.zaarpa.com`](../api.zaarpa.com). It covers sign-in and the rest of the product, for
 > three clients: the dashboard, the public site and the dashboard repo's render worker. No client calls the API by
 > itself.
 
-Below, `crm-api` means the API repo (`api.zubi.solutions`) and `crm-front` means the dashboard
-(`dashboard.zubi.solutions`).
+Below, `crm-api` means the API repo (`api.zaarpa.com`) and `crm-front` means the dashboard
+(`dashboard.zaarpa.com`).
 
 This is the canonical, agent-readable source of project guidance for this repo. `CLAUDE.md`
 (same directory) is a thin pointer to this file, and deeper reference material lives under
@@ -45,7 +45,7 @@ on purpose.
 |---|---|
 | [`crm-api`](../crm-api) | Laravel backend this SDK wraps. Any endpoint added, renamed, or removed there must be mirrored here in the same task — see the "API ↔ SDK sync rule" below. |
 | [`crm-front`](../crm-front) | The dashboard (React + Vite), including `render-worker/`. Talks to `crm-api` through this package: a method missing here is a method it cannot use. |
-| [`zubi.solutions`](../zubi.solutions) | The public site (Next.js). Server and browser calls go through this package, without a session. |
+| [`zaarpa.com`](../zaarpa.com) | The public site (Next.js). Server and browser calls go through this package, without a session. |
 | [`api-sdk-js`](../api-sdk-js) | Sibling SDK for the unrelated `api` backend. Same conventions, different backend — useful as a reference for established patterns, not a dependency. |
 
 This SDK has no independent purpose — it only exists to mirror `crm-api`. When in doubt about what

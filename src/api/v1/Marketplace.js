@@ -8,7 +8,7 @@ export default class Marketplace {
     /** What a store accepts at checkout. */
     paymentMethods(organizationId) { return this.#client.get(`/marketplace/organizations/${organizationId}/payment-methods`); }
     shippingRates(organizationId) { return this.#client.get(`/marketplace/organizations/${organizationId}/shipping-rates`); }
-    /** The price of a Zubi driver per vehicle type. data: { items: [{ listing_id, quantity }], address, country_id, lat, lng, payment_method_id, with_storage }. */
+    /** The price of a Zaarpa driver per vehicle type. data: { items: [{ listing_id, quantity }], address, country_id, lat, lng, payment_method_id, with_storage }. */
     deliveryQuotes(data) { return this.#client.post(`/marketplace/delivery-quotes`, data); }
     /** { rating, ratings_count, reviews } of a business, or of one product with { listing_id }. params: { listing_id, page }. */
     reviews(organizationId, params) { return this.#client.get(`/marketplace/organizations/${organizationId}/reviews`, params); }
