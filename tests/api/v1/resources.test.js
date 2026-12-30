@@ -614,6 +614,8 @@ test.each([
     ['staffReviews.list', [data], 'GET', '/staff/reviews?key=val'],
     ['staffReviews.hide', [2], 'PATCH', '/staff/reviews/2', { hidden: true }],
     ['staffReviews.hide', [2, false], 'PATCH', '/staff/reviews/2', { hidden: false }],
+    ['staffSettings.get', [], 'GET', '/staff/settings'],
+    ['staffSettings.save', [data], 'PATCH', '/staff/settings', data],
     ['staffStorageCenters.list', [data], 'GET', '/staff/storage-centers?key=val'],
     ['staffStorageCenters.approve', [2, data], 'POST', '/staff/storage-centers/2/approve', data],
     ['staffStorageCenters.reject', [2, data], 'POST', '/staff/storage-centers/2/reject', data],
