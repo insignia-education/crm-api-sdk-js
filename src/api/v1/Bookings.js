@@ -31,6 +31,11 @@ export default class Bookings {
     editType(organizationId, typeId, data)   { return this.#client.patch(`/organizations/${organizationId}/booking/types/${typeId}`, data); }
     deleteType(organizationId, typeId)       { return this.#client.del(`/organizations/${organizationId}/booking/types/${typeId}`); }
 
+    /** The free times to book a customer in: { time_zone, duration, slots }. params: { from, to, time_zone, user_id }, 31 days at most. */
+    slots(organizationId, typeId, params) { return this.#client.get(`/organizations/${organizationId}/booking/types/${typeId}/slots`, params); }
+    /** Books for a customer. data: { booking_type_id, customer_id, starts_at, user_id, time_zone, language }. 409 when the time is taken. */
+    book(organizationId, data)       { return this.#client.put(`/organizations/${organizationId}/booking/bookings`, data); }
+
     /** A page, by start. params: { status, user_id, customer_id, from, to, page, per_page }. */
     list(organizationId, params)     { return this.#client.get(`/organizations/${organizationId}/booking/bookings`, params); }
     get(organizationId, bookingId)   { return this.#client.get(`/organizations/${organizationId}/booking/bookings/${bookingId}`); }
