@@ -9,6 +9,11 @@ export default class Contacts {
         const query = params?.rules && typeof params.rules !== 'string' ? { ...params, rules: JSON.stringify(params.rules) } : params;
         return this.#client.get(`/organizations/${organizationId}/customers`, query);
     }
+    /**
+     * Adds a contact by hand. data: { name, email, phone }. One already known by that email or phone is given as it is,
+     * with created: false.
+     */
+    create(organizationId, data)          { return this.#client.put(`/organizations/${organizationId}/customers`, data); }
     /** The contact with every way of reaching them. */
     full(organizationId, customerId)      { return this.#client.get(`/organizations/${organizationId}/customers/${customerId}/full`); }
     /** The organization's extra fields with this contact's answers. */
