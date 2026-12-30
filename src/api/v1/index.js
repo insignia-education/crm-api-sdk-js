@@ -60,6 +60,8 @@ import Pricing from './Pricing.js';
 import Deliveries from './Deliveries.js';
 import StorageCenters from './StorageCenters.js';
 import StaffReviews from './StaffReviews.js';
+import Captcha from './Captcha.js';
+import StaffSettings from './StaffSettings.js';
 import StaffStorageCenters from './StaffStorageCenters.js';
 import Driver from './Driver.js';
 import MyAddresses from './MyAddresses.js';
@@ -219,6 +221,8 @@ export default class CrmApiV1 extends CrmApi {
         this.deliveries = new Deliveries(this);
         this.storageCenters = new StorageCenters(this);
         this.staffReviews = new StaffReviews(this);
+        this.captcha = new Captcha(this);
+        this.staffSettings = new StaffSettings(this);
         this.staffStorageCenters = new StaffStorageCenters(this);
         this.driver = new Driver(this);
         this.myAddresses = new MyAddresses(this);
