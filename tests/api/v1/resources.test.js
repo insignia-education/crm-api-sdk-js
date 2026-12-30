@@ -852,6 +852,7 @@ test('download passes the cache mode on when it is given', async () => {
 });
 
 test.each([
+    ['publicBrand.manifestUrl', ['app.acme.com'], '/public/brand/manifest?host=app.acme.com'],
     ['jobOffers.documentPdfUrl', [2, 3], '/me/offers/2/documents/3/pdf'],
     ['coverageReports.url', ['crm-api'], '/admin/coverage/crm-api'],
     ['organizationJobs.offerDocumentPdfUrl', [1, 2, 3, 4, 5], '/organizations/1/jobs/2/applications/3/offers/4/documents/5/pdf'],
