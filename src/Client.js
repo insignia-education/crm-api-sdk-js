@@ -47,9 +47,9 @@ export default class CrmClient {
             : null;
 
         // Placeholder default — crm-api's production domain isn't finalized yet
-        // (beta is api.beta.zubi.solutions). Real consumers should always pass
+        // (beta is api.beta.zaarpa.com). Real consumers should always pass
         // an explicit baseUrl or set CRM_API_BASE_URL.
-        baseUrl = baseUrl ?? envBaseUrl ?? 'https://api.zubi.solutions';
+        baseUrl = baseUrl ?? envBaseUrl ?? 'https://api.zaarpa.com';
         baseUrl = baseUrl.replace(/\/$/, '');
         return baseUrl;
     }

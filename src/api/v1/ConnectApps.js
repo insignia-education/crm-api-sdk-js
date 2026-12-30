@@ -1,4 +1,4 @@
-/** The sites of an organization that offer "Sign in with Zubi". data: { name, redirect_uris, enabled }. */
+/** The sites of an organization that offer "Sign in with Zaarpa". data: { name, redirect_uris, enabled }. */
 export default class ConnectApps {
     #client;
     constructor(client) { this.#client = client; }

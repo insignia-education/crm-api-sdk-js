@@ -1,4 +1,4 @@
-/** "Sign in with Zubi" on another site, as the signed-in person meets it: who is asking, their answer, undoing it. */
+/** "Sign in with Zaarpa" on another site, as the signed-in person meets it: who is asking, their answer, undoing it. */
 export default class Connect {
     #client;
     constructor(client) { this.#client = client; }

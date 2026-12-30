@@ -1,4 +1,4 @@
-/** The domains an organization works with Zubi from: their pages may call the API with a token, and show its chats. */
+/** The domains an organization works with Zaarpa from: their pages may call the API with a token, and show its chats. */
 export default class ClientSites {
     #client;
     constructor(client) { this.#client = client; }

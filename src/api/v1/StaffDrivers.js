@@ -1,4 +1,4 @@
-/** Zubi staff: review of drivers and their documents. */
+/** Zaarpa staff: review of drivers and their documents. */
 export default class StaffDrivers {
     #client;
     constructor(client) { this.#client = client; }

@@ -1,4 +1,4 @@
-/** Deliveries by Zubi drivers: an organization's, and the ones coming to the signed-in customer. */
+/** Deliveries by Zaarpa drivers: an organization's, and the ones coming to the signed-in customer. */
 export default class Deliveries {
     #client;
     constructor(client) { this.#client = client; }

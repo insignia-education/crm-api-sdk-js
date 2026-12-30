@@ -1,9 +1,10 @@
 /**
- * Partners: whoever sells Zubi to their own organizations. Their team reads; the rest is for Zubi's employees, except
+ * Partners: whoever sells Zaarpa to their own organizations. Their team reads; the rest is for Zaarpa's employees, except
  * the team itself, which its managers change too.
  *
  * A partner: { id, name, slug, discount_percent, monthly_fee, billing_mode: 'direct'|'prepaid'|'monthly', credit_limit,
- * contact_email, billing_details }.
+ * contact_email, billing_details, social_login }. With get(), its brand too: { name, logo, icon, color, button_color,
+ * sender_email, social_login, domain: { host, verified_at, records } | null }; null for Zaarpa's own.
  */
 export default class Partners {
     #client;
@@ -26,6 +27,15 @@ export default class Partners {
     /** Adds someone who has an account, or changes them. data: { email, can_manage }. */
     setUser(id, data)          { return this.#client.put(`/partners/${id}/users`, data); }
     removeUser(id, userId)     { return this.#client.del(`/partners/${id}/users/${userId}`); }
+
+    /** How its clients see the product. data: { brand_name, color, button_color, sender_email }; logo_url or icon_url as null take the image away. Answers the brand. */
+    setBrand(id, data)         { return this.#client.patch(`/partners/${id}/brand`, data); }
+    /** A FormData with kind ('logo', or 'icon': a square PNG of 512 pixels or more) and file. */
+    setBrandImage(id, formData) { return this.#client.upload(`/partners/${id}/brand/image`, formData); }
+    /** Where its clients open the dashboard. It works once the records it answers are published. data: { host }. */
+    setDomain(id, data)        { return this.#client.put(`/partners/${id}/domain`, data); }
+    checkDomain(id)            { return this.#client.post(`/partners/${id}/domain/check`); }
+    removeDomain(id)           { return this.#client.del(`/partners/${id}/domain`); }
 
     /** Employees only, as everything below. */
     create(data)               { return this.#client.put('/staff/partners', data); }
