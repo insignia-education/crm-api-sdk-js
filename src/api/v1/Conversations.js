@@ -3,7 +3,8 @@ export default class Conversations {
     #client;
     constructor(client) { this.#client = client; }
 
-    /** The chats of the signed-in member. params: { page, include_closed, include_unassigned, include_human_required, include_only_mine, date_from, date_to }. */
+    /** The chats of the signed-in member. params: { page, include_closed, include_unassigned, include_human_required, include_only_mine, date_from, date_to,
+     * channels: "email,whatsapp", spam: 1 for the ones in spam }, each with only its unread messages and its newest one, without their text. */
     mine(organizationId, params)  { return this.#client.get(`/organizations/${organizationId}/conversations/mine`, params); }
     /** One chat with its messages. */
     get(organizationId, conversationId, params) { return this.#client.get(`/organizations/${organizationId}/conversations/${conversationId}`, params); }
@@ -11,6 +12,10 @@ export default class Conversations {
     create(organizationId, data)  { return this.#client.put(`/organizations/${organizationId}/conversations`, data); }
     /** Reopens a closed chat. Resolves to the chat to carry on in. */
     reopen(organizationId, conversationId)       { return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/duplicate`); }
+    /** Takes the chat out of the inbox. An email one comes back when the person writes again. */
+    close(organizationId, conversationId)        { return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/close`); }
+    /** Sends the sender to spam, where what they write later goes too, or brings them back with false. */
+    spam(organizationId, conversationId, spam = true) { return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/spam`, { spam }); }
     markAsRead(organizationId, conversationId)   { return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/read`); }
     /** Gives the chat to { user_id }. */
     assign(organizationId, conversationId, data) { return this.#client.post(`/organizations/${organizationId}/conversations/${conversationId}/assign`, data); }
