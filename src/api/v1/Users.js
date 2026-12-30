@@ -16,5 +16,5 @@ export default class Users {
     merge(username, data)        { return this.#client.post(`/users/${username}/merge`, data); }
     /** Lets the signed-in person enter with this Facebook too: { access_token }, as in auth.facebookLogin. */
     linkFacebook(data)           { return this.#client.post('/users/me/facebook', data); }
-    unlinkFacebook()             { return this.#client.delete('/users/me/facebook'); }
+    unlinkFacebook()             { return this.#client.del('/users/me/facebook'); }
 }
