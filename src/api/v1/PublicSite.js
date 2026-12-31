@@ -21,6 +21,8 @@ export default class PublicSite {
     preview(token, params)            { return this.#client.get(`/public/site-preview/${encodeURIComponent(token)}`, params); }
     /** Every published entry, for a sitemap. params: { page, per_page, username }: username for one organization's. */
     sitemap(params)                   { return this.#client.get('/public/site-sitemap', params); }
+    /** A page of a post's comments, newest first: { id, name, team, body, created_at }. 404 when it takes none. params: { page }. */
+    comments(username, entryId, params) { return this.#client.get(this.#path(username, `/entries/${encodeURIComponent(entryId)}/comments`), params); }
     /** Counts one more view of an entry. */
     view(username, entryId)           { return this.#client.post(this.#path(username, `/entries/${encodeURIComponent(entryId)}/view`)); }
 }
