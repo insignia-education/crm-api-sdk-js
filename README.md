@@ -334,7 +334,7 @@ them and `connect` is the signed-in person's side of it; `chatEmbed` puts the te
 ## Pages and posts
 
 `site` writes an organization's pages, posts and landing pages, their categories and settings, and publishes them.
-`publicSite` is what a visitor reads, without a session. `adminSite` takes a page down, restores it and lists what is down.
+`publicSite` is what a visitor reads, without a session. `alerts` are the bars an organization shows on its site and in the dashboard. `adminSite` takes a page down, restores it and lists what is down.
 
 ## Quotes, payments, invoices, goals and calls
 

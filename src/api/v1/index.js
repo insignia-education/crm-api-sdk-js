@@ -82,6 +82,7 @@ import Heygen from './Heygen.js';
 import Replicate from './Replicate.js';
 import AdminStatistics from './AdminStatistics.js';
 import AiModels from './AiModels.js';
+import Alerts from './Alerts.js';
 import GithubActions from './GithubActions.js';
 import CoverageReports from './CoverageReports.js';
 import McpConsent from './McpConsent.js';
@@ -243,6 +244,7 @@ export default class CrmApiV1 extends CrmApi {
         this.replicate = new Replicate(this);
         this.adminStatistics = new AdminStatistics(this);
         this.aiModels = new AiModels(this);
+        this.alerts = new Alerts(this);
         this.githubActions = new GithubActions(this);
         this.coverageReports = new CoverageReports(this);
         this.mcpConsent = new McpConsent(this);
