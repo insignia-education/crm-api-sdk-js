@@ -12,7 +12,8 @@ export default class Site {
     /** A page of entries without their blocks. params: { type, status, category_id, search, page, per_page }. */
     entries(organizationId, params)         { return this.#client.get(this.#path(organizationId, 'entries'), params); }
     entry(organizationId, entryId)          { return this.#client.get(this.#path(organizationId, `entries/${entryId}`)); }
-    /** data: { type: 'page'|'post'|'landing'|'project', translations, parent_id, cover_file_id, noindex, show_in_menu, menu_id, category_ids }. */
+    /** data: { type: 'page'|'post'|'landing'|'project', translations, parent_id, cover_file_id, noindex, show_in_menu, menu_id, category_ids }.
+     * Posts also take hero (what is at the top in place of the cover: a block of type image, gallery, slider or video, or { type: 'none' }) and comments (whether people can comment). */
     createEntry(organizationId, data)       { return this.#client.put(this.#path(organizationId, 'entries'), data); }
     /** Changes the draft. With data.version, answers 409 when someone else saved since it was read. */
     editEntry(organizationId, entryId, data) { return this.#client.patch(this.#path(organizationId, `entries/${entryId}`), data); }
@@ -50,6 +51,12 @@ export default class Site {
     createMenu(organizationId, data)        { return this.#client.put(this.#path(organizationId, 'menus'), data); }
     editMenu(organizationId, menuId, data)  { return this.#client.patch(this.#path(organizationId, `menus/${menuId}`), data); }
     deleteMenu(organizationId, menuId)      { return this.#client.del(this.#path(organizationId, `menus/${menuId}`)); }
+
+    /** A page of what people wrote under the posts: { id, name, body, hidden, entry, created_at }. params: { entry_id, page }. */
+    comments(organizationId, params)        { return this.#client.get(this.#path(organizationId, 'comments'), params); }
+    /** Hides a comment from visitors, or shows it again with hidden false. */
+    hideComment(organizationId, commentId, hidden = true) { return this.#client.patch(this.#path(organizationId, `comments/${commentId}`), { hidden }); }
+    deleteComment(organizationId, commentId) { return this.#client.del(this.#path(organizationId, `comments/${commentId}`)); }
 
     settings(organizationId)                { return this.#client.get(this.#path(organizationId, 'settings')); }
     /** data: { home_entry_id, menu: [{ label: { es, en }, url }], color, font, logo_file_id, share_file_id, blog_name }. */

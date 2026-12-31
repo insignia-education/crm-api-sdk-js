@@ -98,6 +98,7 @@ import GuestOrders from './GuestOrders.js';
 import InternalRenders from './InternalRenders.js';
 import HelpCenter from './HelpCenter.js';
 import Tickets from './Tickets.js';
+import MyComments from './MyComments.js';
 import MyTickets from './MyTickets.js';
 import PublicHelp from './PublicHelp.js';
 import PublicContact from './PublicContact.js';
@@ -260,6 +261,7 @@ export default class CrmApiV1 extends CrmApi {
         this.internalRenders = new InternalRenders(this);
         this.helpCenter = new HelpCenter(this);
         this.tickets = new Tickets(this);
+        this.myComments = new MyComments(this);
         this.myTickets = new MyTickets(this);
         this.publicHelp = new PublicHelp(this);
         this.publicContact = new PublicContact(this);
